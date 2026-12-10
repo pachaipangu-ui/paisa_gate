@@ -38,7 +38,7 @@ def _gen_pwd(n=10):
 
 
 ADMIN_HTML = r"""<!doctype html><html data-theme="dark"><head><meta charset="utf-8">
-<title>PAISAGATE — Admin Panel</title>
+<title>Paisa Gate Admin Panel</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--bg:#0b0f14;--bg2:#131922;--bd:#232c3b;--fg:#e6edf3;--mut:#8b949e;--g:#10b981;--r:#ef4444;--b:#3b82f6;--y:#f59e0b}
@@ -59,11 +59,10 @@ th{color:var(--mut);font-weight:600}
 </style></head><body>
 <div class="wrap">
   <div class="card row" style="justify-content:space-between">
-    <div class="row"><b style="font-size:16px">⚙ PAISAGATE Admin Panel</b><span id="authState" class="mut">Locked</span></div>
+    <div class="row"><b style="font-size:16px">⚙ Paisa Gate Admin Panel</b><span id="authState" class="mut">Locked</span></div>
     <div class="row">
       <input id="admPwd" type="password" placeholder="Admin Password">
       <button class="g" onclick="unlock()">Unlock</button>
-      <a href="/" style="color:var(--b);text-decoration:none;margin-left:8px">← Back to Dashboard</a>
     </div>
   </div>
 
@@ -204,7 +203,140 @@ function renderAll(){
 </script></body></html>"""
 
 
+SIGNUP_HTML = r"""<!doctype html><html data-theme="dark"><head><meta charset="utf-8">
+<title>PAISAGATE — Client Sign Up</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#0b0f14;--bg2:#131922;--bd:#232c3b;--fg:#e6edf3;--mut:#8b949e;--g:#10b981;--r:#ef4444;--b:#3b82f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px}
+.box{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:24px;width:min(420px,100%);display:flex;flex-direction:column;gap:12px}
+h2{margin:0 0 4px;font-size:18px}label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
+input,select{background:var(--bg);border:1px solid var(--bd);color:var(--fg);border-radius:6px;padding:9px 10px;font:14px inherit}
+button{border:none;border-radius:6px;padding:10px;font:600 14px inherit;cursor:pointer;color:#fff;background:var(--g);margin-top:4px}
+.msg{font-size:13px;min-height:18px}.row{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+a{color:var(--b);text-decoration:none}
+</style></head><body>
+<div class="box">
+  <h2>Client Sign Up</h2>
+  <label>Name<input id="sName" placeholder="Enter your full name" required></label>
+  <label>Location<input id="sLoc" placeholder="City / Location" required></label>
+  <label>Mobile Number (User ID)<input id="sMob" type="tel" placeholder="10-digit mobile number" required></label>
+  <label>Market Experience<select id="sExp"><option value="Beginner (0-1 yr)">Beginner (0-1 yr)</option><option value="Intermediate (1-3 yrs)">Intermediate (1-3 yrs)</option><option value="Experienced (3+ yrs)">Experienced (3+ yrs)</option></select></label>
+  <label>New Password<input id="sPwd" type="password" placeholder="Create password" required></label>
+  <label>Confirm Password<input id="sCpwd" type="password" placeholder="Confirm password" required></label>
+  <div id="sMsg" class="msg"></div>
+  <button onclick="doSignup()">Submit</button>
+  <div class="row"><span style="color:var(--mut)">Already have an account?</span><a href="/login">Client Login →</a></div>
+</div>
+<script>
+async function doSignup(){
+  const m=document.getElementById('sMsg');
+  const pwd=sPwd.value, cpwd=sCpwd.value;
+  if(!sName.value.trim()||!sLoc.value.trim()||!sMob.value.trim()||!pwd){m.style.color='var(--r)';m.textContent='Please fill all fields';return;}
+  if(pwd!==cpwd){m.style.color='var(--r)';m.textContent='Passwords do not match';return;}
+  m.style.color='var(--mut)';m.textContent='Submitting...';
+  const r=await fetch('/api/client/signup',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({name:sName.value.trim(),location:sLoc.value.trim(),mobile:sMob.value.trim(),experience:sExp.value,password:pwd})});
+  const d=await r.json();
+  if(d.ok){m.style.color='var(--g)';m.innerHTML='✔ Account created! User ID: <b>'+d.uid+'</b>. <a href="/login">Login now →</a>';}
+  else{m.style.color='var(--r)';m.textContent='✖ '+(d.error||'Failed');}
+}
+</script></body></html>"""
+
+LOGIN_HTML = r"""<!doctype html><html data-theme="dark"><head><meta charset="utf-8">
+<title>PAISAGATE — Client Login</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#0b0f14;--bg2:#131922;--bd:#232c3b;--fg:#e6edf3;--mut:#8b949e;--g:#10b981;--r:#ef4444;--b:#3b82f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px}
+.box{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:24px;width:min(380px,100%);display:flex;flex-direction:column;gap:12px}
+h2{margin:0 0 4px;font-size:18px}label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
+input{background:var(--bg);border:1px solid var(--bd);color:var(--fg);border-radius:6px;padding:9px 10px;font:14px inherit}
+.btns{display:flex;gap:8px;margin-top:4px}
+button,a.btn{flex:1;border:none;border-radius:6px;padding:10px;font:600 14px inherit;cursor:pointer;color:#fff;text-align:center;text-decoration:none}
+button.g{background:var(--g)}a.btn.b{background:var(--b)}
+.msg{font-size:13px;min-height:18px}
+</style></head><body>
+<div class="box">
+  <h2>Client Login</h2>
+  <label>User ID (Mobile Number)<input id="lUid" placeholder="Enter User ID" required></label>
+  <label>Password<input id="lPwd" type="password" placeholder="Enter Password" required></label>
+  <div id="lMsg" class="msg"></div>
+  <div class="btns">
+    <button class="g" onclick="doLogin()">Submit</button>
+    <a class="btn b" href="/signup">Sign Up</a>
+  </div>
+</div>
+<script>
+async function doLogin(){
+  const m=document.getElementById('lMsg');
+  m.style.color='var(--mut)';m.textContent='Signing in...';
+  const r=await fetch('/api/client/login',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({uid:lUid.value.trim(),password:lPwd.value})});
+  const d=await r.json();
+  if(d.ok){location.href=d.redirect||'/client';}
+  else{m.style.color='var(--r)';m.textContent='✖ '+(d.error||'Invalid credentials');}
+}
+</script></body></html>"""
+
+
 def install(app, get_api, INST, _API, _API_LK, bot):
+    @app.route("/signup")
+    def signup_page():
+        return Response(SIGNUP_HTML, mimetype="text/html")
+
+    @app.route("/login")
+    def login_page():
+        return Response(LOGIN_HTML, mimetype="text/html")
+
+    @app.route("/api/client/signup", methods=["POST"])
+    def api_client_signup():
+        d = request.get_json(silent=True) or {}
+        name = (d.get("name") or "").strip()
+        loc = (d.get("location") or "").strip()
+        mob = (d.get("mobile") or "").strip()
+        exp = (d.get("experience") or "").strip()
+        pwd = d.get("password") or ""
+        if not name or not loc or not mob or not pwd:
+            return jsonify(ok=False, error="All fields are required"), 400
+        auth = _load_json(AUTH_FILE, {"users": {}, "history": []})
+        users = auth.setdefault("users", {})
+        if mob in users:
+            return jsonify(ok=False, error="Mobile number already registered"), 400
+        users[mob] = {
+            "password": pwd,
+            "version": "client",
+            "name": name,
+            "location": loc,
+            "mobile": mob,
+            "experience": exp,
+            "expiry": "",
+            "tabs": ["NIFTY", "BANK NIFTY", "SENSEX"],
+            "autotrade": False,
+            "backtest": False,
+        }
+        _save_json(AUTH_FILE, auth)
+        return jsonify(ok=True, uid=mob)
+
+    @app.route("/api/client/login", methods=["POST"])
+    def api_client_login():
+        d = request.get_json(silent=True) or {}
+        uid = (d.get("uid") or "").strip()
+        pwd = d.get("password") or ""
+        auth = _load_json(AUTH_FILE, {"users": {}, "history": []})
+        users = auth.get("users", {})
+        u = users.get(uid) or users.get(uid.upper())
+        if not u or u.get("password") != pwd:
+            return jsonify(ok=False, error="Invalid User ID or Password"), 401
+        auth.setdefault("history", []).insert(0, {
+            "uid": uid,
+            "version": u.get("version", "client"),
+            "login": dt.datetime.now().strftime("%d/%m/%Y, %I:%M:%S %p"),
+            "logout": "-",
+            "status": "Online",
+        })
+        _save_json(AUTH_FILE, auth)
+        return jsonify(ok=True, redirect="/" if u.get("version") == "owner" else "/client")
     @app.route("/admin")
     def admin_page():
         return Response(ADMIN_HTML, mimetype="text/html")
