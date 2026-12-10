@@ -132,18 +132,38 @@ th{color:#94a3b8;font-weight:600}tr{transition:background .15s}tbody tr:hover{ba
     <div class="card">
       <h3>4. Telegram Alerts (BUY / SELL calls)</h3>
       <div class="row" style="margin-bottom:10px">
-        <input id="tgToken" placeholder="Paste BotFather token" style="flex:1;min-width:240px">
-        <button class="g" onclick="saveTgToken()">Save Token</button>
-        <button id="tgToggle" onclick="toggleTg()">Toggle Alerts</button>
+        <a href="https://t.me/BotFather" target="_blank" style="background:#3b82f6;color:#fff;padding:7px 12px;border-radius:8px;font-weight:600;font-size:12px;text-decoration:none">1. Open BotFather</a>
+        <input id="tgToken" placeholder="2. Paste the bot token here" style="flex:1;min-width:220px">
+        <button class="g" onclick="saveTgToken()">3. Save token</button>
+        <button id="tgToggle" onclick="toggleTg()">Turn alerts OFF</button>
       </div>
-      <div class="row">
-        <input id="tgName" placeholder="Name">
-        <input id="tgMob" placeholder="Mobile">
-        <button class="g" onclick="addTgPerson()">Add Person</button>
+      <div class="row" style="margin-bottom:10px">
+        <input id="tgName" placeholder="Name" style="flex:1;min-width:150px">
+        <input id="tgMob" placeholder="Mobile (e.g. 9876543210)" style="flex:1;min-width:160px">
+        <button class="g" onclick="addTgPerson()">Add person</button>
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <span style="font-size:15px">🔍</span>
+        <input id="tgSearch" placeholder="Find by name or mobile — type to bring to top" oninput="renderTg()" style="flex:1;min-width:220px">
+        <button onclick="tgSearch.value='';renderTg()">Clear</button>
       </div>
       <div style="overflow-x:auto">
-        <table><thead><tr><th>Name</th><th>Mobile</th><th>Status</th><th>Actions</th></tr></thead>
+        <table><thead><tr><th><input type="checkbox" id="tgChkAll" onchange="tgSelAll(this.checked)"> All</th><th>Name</th><th>Mobile</th><th>Status</th><th>Actions</th></tr></thead>
         <tbody id="tgBody"></tbody></table>
+      </div>
+      <pre id="tgInviteBox" style="display:none;background:#0b0f14;border:1px solid #232c3b;padding:10px;border-radius:8px;margin-top:10px;white-space:pre-wrap;font-size:12px;color:#10b981"></pre>
+      <div style="margin-top:14px;border-top:1px solid #232c3b;padding-top:12px">
+        <div class="mut" style="margin-bottom:6px">Message to ticked people (<b id="tgSelCnt">0</b> selected of <b id="tgLinkedCnt">0</b> linked)</div>
+        <textarea id="tgMsgBox" rows="3" placeholder="Type your message here (or paste a screenshot with Ctrl+V), tick the people above, then press Send to ticked" style="width:100%"></textarea>
+        <div id="tgImgPreview" style="margin-top:6px;display:none"><img id="tgImgEl" style="max-height:120px;border-radius:6px;border:1px solid #232c3b"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="g" onclick="sendTgBroadcast(false)">Send to ticked</button>
+          <input type="file" id="tgFile" accept="image/*" style="display:none" onchange="loadTgFile(this)">
+          <button onclick="document.getElementById('tgFile').click()">Attach image</button>
+          <button onclick="clearTgMsg()">Clear all</button>
+          <button onclick="sendTgBroadcast(true)" style="margin-left:auto">Send test to all</button>
+        </div>
+        <div id="tgSendMsg" class="msg"></div>
       </div>
     </div>
 
@@ -158,16 +178,18 @@ th{color:#94a3b8;font-weight:600}tr{transition:background .15s}tbody tr:hover{ba
   </div>
 </div>
 <script>
-let PWD='', DATA={users:{},history:[],telegram:{subscribers:[]}};
+let PWD='', DATA={users:{},history:[],telegram:{subscribers:[]}}, _POLL=null, TG_IMG='';
 function hdr(){return {'Content-Type':'application/json','X-Admin-Password':PWD};}
-async function unlock(){
-  PWD=document.getElementById('admPwd').value;
+async function unlock(silent=false){
+  if(!silent) PWD=document.getElementById('admPwd').value;
+  if(!PWD) return;
   const r=await fetch('/api/admin/overview',{headers:hdr()});
-  if(!r.ok){document.getElementById('authState').textContent='Invalid password';return;}
+  if(!r.ok){if(!silent)document.getElementById('authState').textContent='Invalid password';return;}
   DATA=await r.json();
-  document.getElementById('authState').innerHTML='<span class="on">Unlocked</span>';
+  document.getElementById('authState').innerHTML='<span class="on">Unlocked (Live Auto-Refresh)</span>';
   document.getElementById('panel').style.display='flex';
   renderAll();
+  if(!_POLL) _POLL=setInterval(()=>unlock(true), 5000);
 }
 async function saveKeys(){
   const m=document.getElementById('keyMsg');m.textContent='Saving...';
@@ -202,10 +224,72 @@ async function toggleTg(){
   await fetch('/api/admin/telegram',{method:'POST',headers:hdr(),body:JSON.stringify({action:'toggle'})});unlock();
 }
 async function addTgPerson(){
-  await fetch('/api/admin/telegram',{method:'POST',headers:hdr(),body:JSON.stringify({action:'add',name:tgName.value,mobile:tgMob.value})});unlock();
+  const r=await fetch('/api/admin/telegram',{method:'POST',headers:hdr(),body:JSON.stringify({action:'add',name:tgName.value,mobile:tgMob.value})});
+  const d=await r.json();
+  if(d.ok&&d.invite){tgInviteBox.style.display='block';tgInviteBox.textContent=d.invite;navigator.clipboard?.writeText(d.invite);}
+  tgName.value='';tgMob.value='';unlock(true);
 }
 async function delTg(idx){
-  await fetch('/api/admin/telegram',{method:'POST',headers:hdr(),body:JSON.stringify({action:'delete',idx})});unlock();
+  await fetch('/api/admin/telegram',{method:'POST',headers:hdr(),body:JSON.stringify({action:'delete',idx})});unlock(true);
+}
+function tgInviteText(s){
+  const link='https://t.me/Paisagate_Bot?start='+(s.code||s.mobile||'');
+  return `Hello ${s.name||'Customer'}, to get PAISAGATE BUY / SELL alerts on Telegram, tap this link and press START:\n${link}\n(Telegram-ல இந்த link-ஐ தொட்டு START அழுத்துங்க)`;
+}
+function copyTgMsg(idx){
+  const s=(DATA.telegram?.subscribers||[])[idx];if(!s)return;
+  const txt=tgInviteText(s);
+  tgInviteBox.style.display='block';tgInviteBox.textContent=txt;
+  navigator.clipboard?.writeText(txt);
+}
+function copyTgLink(idx){
+  const s=(DATA.telegram?.subscribers||[])[idx];if(!s)return;
+  const link='https://t.me/Paisagate_Bot?start='+(s.code||s.mobile||'');
+  navigator.clipboard?.writeText(link);
+  tgInviteBox.style.display='block';tgInviteBox.textContent='Copied link: '+link;
+}
+async function testTg(idx){
+  const r=await fetch('/api/admin/telegram',{method:'POST',headers:hdr(),body:JSON.stringify({action:'test',idx})});
+  const d=await r.json();alert(d.ok?'Test sent!':(d.error||'Failed'));
+}
+function tgSelAll(v){document.querySelectorAll('.tgchk:not(:disabled)').forEach(c=>c.checked=v);updTgSel();}
+function updTgSel(){tgSelCnt.textContent=document.querySelectorAll('.tgchk:checked').length;}
+function clearTgMsg(){tgMsgBox.value='';TG_IMG='';tgImgPreview.style.display='none';tgSendMsg.textContent='';}
+function loadTgFile(inp){
+  const f=inp.files?.[0];if(!f)return;
+  const rd=new FileReader();rd.onload=()=>{TG_IMG=rd.result;tgImgEl.src=TG_IMG;tgImgPreview.style.display='block';};rd.readAsDataURL(f);
+}
+document.addEventListener('paste',e=>{
+  if(document.activeElement!==tgMsgBox)return;
+  const item=[...(e.clipboardData?.items||[])].find(x=>x.type.startsWith('image/'));
+  if(item){const rd=new FileReader();rd.onload=()=>{TG_IMG=rd.result;tgImgEl.src=TG_IMG;tgImgPreview.style.display='block';};rd.readAsDataURL(item.getAsFile());}
+});
+async function sendTgBroadcast(toAll){
+  const chatIds=toAll?null:[...document.querySelectorAll('.tgchk:checked')].map(c=>c.dataset.cid);
+  if(!toAll&&!chatIds.length){tgSendMsg.style.color='#ef4444';tgSendMsg.textContent='Select at least one linked person';return;}
+  tgSendMsg.style.color='#94a3b8';tgSendMsg.textContent='Sending...';
+  const r=await fetch('/api/admin/telegram',{method:'POST',headers:hdr(),body:JSON.stringify({action:'broadcast',to_all:toAll,chat_ids:chatIds,text:tgMsgBox.value,image:TG_IMG})});
+  const d=await r.json();
+  tgSendMsg.style.color=d.ok?'#10b981':'#ef4444';tgSendMsg.textContent=d.ok?`✔ Sent to ${d.sent} people`:('✖ '+(d.error||'Failed'));
+}
+function renderTg(){
+  const tg=DATA.telegram||{}, subs=(tg.subscribers||[]).map((s,i)=>({...s,_i:i}));
+  const q=(tgSearch.value||'').trim().toUpperCase();
+  if(q) subs.sort((a,b)=>((a.name||'').toUpperCase().includes(q)||(a.mobile||'').includes(q)?0:1)-((b.name||'').toUpperCase().includes(q)||(b.mobile||'').includes(q)?0:1));
+  tgToken.value=tg.bot_token||'';
+  tgToggle.textContent=tg.enabled?'Turn alerts OFF':'Turn alerts ON';
+  tgLinkedCnt.textContent=subs.filter(s=>s.chat_id).length;
+  tgBody.innerHTML=subs.map(s=>`<tr>
+    <td><input type="checkbox" class="tgchk" data-cid="${s.chat_id||''}" ${s.chat_id?'':'disabled'} onchange="updTgSel()"></td>
+    <td><b>${s.name||''}</b></td><td>${s.mobile||''}</td>
+    <td class="${s.chat_id?'on':'warn'}">${s.chat_id?'Linked':'Waiting - customer taps the link + START'}</td>
+    <td class="row" style="flex-wrap:nowrap">
+      <button onclick="copyTgMsg(${s._i})">Copy message</button>
+      <button onclick="copyTgLink(${s._i})">Copy link only</button>
+      <button class="b" onclick="testTg(${s._i})">Test</button>
+      <button class="r" onclick="delTg(${s._i})">Delete</button>
+    </td></tr>`).join('');
+  updTgSel();
 }
 function selAll(v){document.querySelectorAll('.uchk').forEach(c=>c.checked=v);if(chkAll)chkAll.checked=v;updSel();}
 function updSel(){selCnt.textContent=document.querySelectorAll('.uchk:checked').length;}
@@ -268,8 +352,7 @@ function renderUsers(){
 }
 function renderAll(){
   renderUsers();
-  const tg=DATA.telegram||{};tgToken.value=tg.bot_token||'';tgToggle.textContent=tg.enabled?'Alerts: ON (Click to OFF)':'Alerts: OFF (Click to ON)';
-  tgBody.innerHTML=(tg.subscribers||[]).map((s,i)=>`<tr><td>${s.name||''}</td><td>${s.mobile||''}</td><td class="${s.chat_id?'on':'warn'}">${s.chat_id?'Linked':'Waiting'}</td><td><button class="r" onclick="delTg(${i})">Delete</button></td></tr>`).join('');
+  renderTg();
   hBody.innerHTML=(DATA.history||[]).slice(0,50).map(h=>`<tr><td>${h.uid||''}</td><td>${h.version||''}</td><td>${h.login||''}</td><td>${h.logout||'-'}</td><td class="${h.status==='Online'?'on':'off'}">${h.status||''}</td></tr>`).join('');
 }
 </script></body></html>"""
@@ -514,10 +597,45 @@ def install(app, get_api, INST, _API, _API_LK, bot):
         elif act == "toggle":
             tg["enabled"] = not tg.get("enabled", False)
         elif act == "add":
-            tg.setdefault("subscribers", []).append({"name": d.get("name", ""), "mobile": d.get("mobile", ""), "chat_id": None})
+            code = secrets.token_hex(6)
+            name = (d.get("name") or "").strip()
+            mob = (d.get("mobile") or "").strip()
+            tg.setdefault("subscribers", []).append({"name": name, "mobile": mob, "code": code, "chat_id": None})
+            _save_json(TG_FILE, tg)
+            inv = f"Hello {name or 'Customer'}, to get PAISAGATE BUY / SELL alerts on Telegram, tap this link and press START:\nhttps://t.me/Paisagate_Bot?start={code}\n(Telegram-ல இந்த link-ஐ தொட்டு START அழுத்துங்க)"
+            return jsonify(ok=True, invite=inv)
         elif act == "delete":
             idx = int(d.get("idx", -1))
             if 0 <= idx < len(tg.get("subscribers", [])):
                 tg["subscribers"].pop(idx)
+        elif act == "test":
+            import requests as _rq
+            tok = tg.get("bot_token", "")
+            idx = int(d.get("idx", -1))
+            subs = tg.get("subscribers", [])
+            if not tok or not (0 <= idx < len(subs)) or not subs[idx].get("chat_id"):
+                return jsonify(ok=False, error="Bot token missing or customer not linked"), 400
+            _rq.post(f"https://api.telegram.org/bot{tok}/sendMessage", json={"chat_id": subs[idx]["chat_id"], "text": "✅ PAISAGATE Test Alert"}, timeout=10)
+            return jsonify(ok=True)
+        elif act == "broadcast":
+            import base64 as _b64, requests as _rq
+            tok = tg.get("bot_token", "")
+            if not tok:
+                return jsonify(ok=False, error="Bot token not set"), 400
+            cids = [s["chat_id"] for s in tg.get("subscribers", []) if s.get("chat_id")] if d.get("to_all") else (d.get("chat_ids") or [])
+            txt = d.get("text") or ("✅ PAISAGATE Test Alert" if d.get("to_all") else "")
+            img = d.get("image") or ""
+            sent = 0
+            for cid in cids:
+                try:
+                    if img and "," in img:
+                        raw = _b64.b64decode(img.split(",", 1)[1])
+                        _rq.post(f"https://api.telegram.org/bot{tok}/sendPhoto", data={"chat_id": cid, "caption": txt}, files={"photo": ("img.png", raw)}, timeout=15)
+                    elif txt:
+                        _rq.post(f"https://api.telegram.org/bot{tok}/sendMessage", json={"chat_id": cid, "text": txt}, timeout=10)
+                    sent += 1
+                except Exception:
+                    pass
+            return jsonify(ok=True, sent=sent)
         _save_json(TG_FILE, tg)
         return jsonify(ok=True)
