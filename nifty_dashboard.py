@@ -1424,7 +1424,11 @@ def api_admin_keys():
         return jsonify(ok=False, error="Both api_key and api_secret are required"), 400
     with open(kf, "w", encoding="utf-8") as f:
         json.dump({"api_key": ak, "api_secret": as_}, f)
-    return jsonify(ok=True, message="Samco API keys saved")
+    bot.API_KEY = ak
+    bot.API_SECRET = as_
+    with _API_LK:
+        _API[0] = None
+    return jsonify(ok=True, message="Samco API keys saved & reloaded")
 
 
 PAGE = r"""<!doctype html><html data-theme="dark"><head><meta charset="utf-8"><title>PAISAGATE</title>
