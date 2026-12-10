@@ -431,6 +431,42 @@ async function doLogin(){
 
 
 def install(app, get_api, INST, _API, _API_LK, bot):
+    import threading as _th, time as _tm
+
+    def _tg_poll_loop():
+        import requests as _rq
+        offset = 0
+        while True:
+            try:
+                tg = _load_json(TG_FILE, {})
+                tok = (tg.get("bot_token") or "").strip()
+                if tok:
+                    r = _rq.get(f"https://api.telegram.org/bot{tok}/getUpdates", params={"offset": offset, "timeout": 10}, timeout=15).json()
+                    if r.get("ok"):
+                        changed = False
+                        for upd in r.get("result", []):
+                            offset = max(offset, upd["update_id"] + 1)
+                            msg = upd.get("message") or {}
+                            txt = (msg.get("text") or "").strip()
+                            cid = (msg.get("chat") or {}).get("id")
+                            if cid and txt.startswith("/start"):
+                                parts = txt.split(maxsplit=1)
+                                code = parts[1].strip() if len(parts) > 1 else ""
+                                for s in tg.get("subscribers", []):
+                                    if code and s.get("code") == code:
+                                        s["chat_id"] = cid
+                                        changed = True
+                                        try:
+                                            _rq.post(f"https://api.telegram.org/bot{tok}/sendMessage", json={"chat_id": cid, "text": "✅ Linked! You will now receive PAISAGATE alerts."}, timeout=8)
+                                        except Exception:
+                                            pass
+                        if changed:
+                            _save_json(TG_FILE, tg)
+            except Exception:
+                pass
+            _tm.sleep(4)
+
+    _th.Thread(target=_tg_poll_loop, daemon=True).start()
     @app.route("/signup")
     def signup_page():
         return Response(SIGNUP_HTML, mimetype="text/html")
