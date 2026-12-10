@@ -1,0 +1,382 @@
+﻿trade_id,date,time,event,option_price,fut_price,detail
+1.0,2026-11-24,11:01:34,SIGNAL,79.7,25530.0,BUY SIGNAL INITIATED (TL) at 11:01:34 | Futures 25530.0 | NIFTY01DEC2625900CE entry Rs79.7 | SL 59.8 | T1 119.55 | T2 159.4 | Trendline breakout resistance
+2.0,2026-11-24,12:20:11,SIGNAL,79.7,25505.0,BUY SIGNAL INITIATED (TL) at 12:20:11 | Futures 25505.0 | NIFTY01DEC2625900CE entry Rs79.7 | SL 59.8 | T1 119.55 | T2 159.4 | Trendline breakout resistance
+3.0,2026-11-25,09:22:22,SIGNAL,73.4,25816.6,BUY SIGNAL INITIATED (TL) at 09:22:22 | Futures 25816.6 | NIFTY01DEC2626200CE entry Rs73.4 | SL 55.05 | T1 84.85 | T2 96.3 | Trendline breakout resistance
+3.0,2026-11-25,09:28:55,NEAR_T1,82.7,25869.0,ALMOST TARGET 1: option Rs82.7 (T1 Rs84.85) -> SL moved to cost Rs73.4
+3.0,2026-11-25,09:29:31,T1,86.05,25880.0,"TARGET 1 HIT at Rs86.05 (+17.2%) -> trailing SL ON, SL Rs73.4"
+3.0,2026-11-25,09:47:25,EXIT,84.85,25850.0,TARGET 1 HIT at Rs84.85 | P&L 15.6% (Rs744/lot) | High Rs92.45 (+26.0%) | Peak P&L 26.0% | Low Rs66.0 (-10.1%)
+4.0,2026-11-25,10:20:12,SIGNAL,94.0,25934.0,BUY SIGNAL INITIATED (TL) at 10:20:12 | Futures 25934.0 | NIFTY01DEC2626200CE entry Rs94.0 | SL 70.5 | T1 141.0 | T2 188.0 | Trendline breakout resistance
+4.0,2026-11-25,11:02:21,NEAR_T1,131.75,26048.9,ALMOST TARGET 1: option Rs131.75 (T1 Rs141.0) -> SL moved to cost Rs94.0
+4.0,2026-11-25,11:06:52,T1,141.0,26065.0,"TARGET 1 HIT at Rs141.0 (+50.0%) -> trailing SL ON, SL Rs112.8"
+5.0,2026-11-25,12:40:12,SIGNAL,87.15,25932.3,SELL SIGNAL INITIATED (TL) at 12:40:12 | Futures 25932.3 | NIFTY01DEC2625400PE entry Rs87.15 | SL 65.35 | T1 97.6 | T2 106.3 | Trendline breakout support
+5.0,2026-11-25,12:48:27,NEAR_T1,95.95,25901.0,ALMOST TARGET 1: option Rs95.95 (T1 Rs97.6) -> SL moved to cost Rs87.15
+5.0,2026-11-25,12:54:08,T1,97.85,25880.2,"TARGET 1 HIT at Rs97.85 (+12.3%) -> trailing SL ON, SL Rs87.15"
+5.0,2026-11-25,12:57:56,EXIT,106.3,25855.0,TARGET 2 HIT at Rs106.3 | P&L 22.0% (Rs1245.0/lot) | High Rs106.3 (+22.0%) | Peak P&L 22.0% | Low Rs86.85 (-0.3%)
+6.0,2026-11-25,13:34:30,SIGNAL,84.65,25880.1,BUY SIGNAL INITIATED (TL) at 13:34:30 | Futures 25880.1 | NIFTY01DEC2626200CE entry Rs84.65 | SL 63.5 | T1 103.05 | T2 149.95 | Trendline breakout resistance
+6.0,2026-11-25,15:00:01,EXIT,85.2,25905.2,TIME EXIT 3 PM at Rs85.2 | P&L 0.6% (Rs36.0/lot) | High Rs98.4 (+16.2%) | Peak P&L 16.2% | Low Rs71.9 (-15.1%)
+7.0,2026-11-26,09:20:13,SIGNAL,80.9,25934.5,SELL SIGNAL INITIATED (TL) at 09:20:13 | Futures 25934.5 | NIFTY01DEC2625500PE entry Rs80.9 | SL 60.7 | T1 90.7 | T2 98.8 | Trendline breakout support
+7.0,2026-11-26,09:20:45,NEAR_T1,89.5,25916.5,ALMOST TARGET 1: option Rs89.5 (T1 Rs90.7) -> SL moved to cost Rs80.9
+7.0,2026-11-26,09:39:17,T1,91.05,25910.8,"TARGET 1 HIT at Rs91.05 (+12.5%) -> trailing SL ON, SL Rs80.9"
+7.0,2026-11-26,09:40:00,EXIT,98.8,25894.2,TARGET 2 HIT at Rs98.8 | P&L 22.1% (Rs1163.0/lot) | High Rs98.8 (+22.1%) | Peak P&L 22.1% | Low Rs80.65 (-0.3%)
+8.0,2026-11-26,09:55:14,SIGNAL,71.9,25932.0,BUY SIGNAL INITIATED (TL) at 09:55:14 | Futures 25932.0 | NIFTY01DEC2626200CE entry Rs71.9 | SL 53.9 | T1 80.55 | T2 87.7 | Trendline breakout resistance
+8.0,2026-11-26,10:17:54,NEAR_T1,79.75,25967.6,ALMOST TARGET 1: option Rs79.75 (T1 Rs80.55) -> SL moved to cost Rs71.9
+8.0,2026-11-26,10:17:56,T1,80.6,25970.0,"TARGET 1 HIT at Rs80.6 (+12.1%) -> trailing SL ON, SL Rs71.9"
+8.0,2026-11-26,10:28:53,EXIT,87.7,25997.9,TARGET 2 HIT at Rs87.7 | P&L 22.0% (Rs1027.0/lot) | High Rs88.45 (+23.0%) | Peak P&L 23.0% | Low Rs64.0 (-11.0%)
+9.0,2026-11-26,10:40:15,SIGNAL,82.25,26018.6,SELL SIGNAL INITIATED (HANGING MAN) at 10:40:15 | Futures 26018.6 | NIFTY01DEC2625600PE entry Rs82.25 | SL 61.7 | T1 105.45 | T2 129.75 | Hanging Man candle pattern
+9.0,2026-11-26,12:00:14,EXIT,71.95,26050.0,REVERSE SIGNAL at Rs71.95 | P&L -12.5% (Rs-669.0/lot) | High Rs91.4 (+11.1%) | Peak P&L 11.1% | Low Rs67.15 (-18.4%)
+10.0,2026-11-26,12:00:14,SIGNAL,97.2,26050.0,"BUY SIGNAL INITIATED (MAIN) at 12:00:14 | Futures 26050.0 | NIFTY01DEC2626200CE entry Rs97.2 | SL 72.9 | T1 110.1 | T2 119.8 | Mid band rising, close above + 9EMA rising + Bias Bullish + Volume 1.3x avg"
+10.0,2026-11-26,13:11:09,EXIT,72.75,25988.0,STOP LOSS HIT at Rs72.75 | P&L -25.2% (Rs-1589.0/lot) | High Rs103.35 (+6.3%) | Peak P&L 6.3% | Low Rs72.75 (-25.2%)
+11.0,2026-11-26,13:55:14,SIGNAL,73.9,25905.0,SELL SIGNAL INITIATED (TL) at 13:55:14 | Futures 25905.0 | NIFTY01DEC2625500PE entry Rs73.9 | SL 55.4 | T1 82.75 | T2 92.15 | Trendline breakout support
+11.0,2026-11-26,14:25:50,EXIT,55.25,25974.0,STOP LOSS HIT at Rs55.25 | P&L -25.2% (Rs-1212.0/lot) | High Rs78.9 (+6.8%) | Peak P&L 6.8% | Low Rs55.25 (-25.2%)
+12.0,2026-11-27,09:40:16,SIGNAL,230.5,63945.0,BUY SIGNAL INITIATED (REV) at 09:40:16 | Futures 63945.0 | BANKNIFTY26DEC67500CE entry Rs230.5 | SL 172.9 | T1 252.65 | T2 281.2 | Trend reversal pattern (band pierce + confirm candle) + OI + Volume 2.4x avg
+12.0,2026-11-27,09:41:28,NEAR_T1,250.0,64028.0,ALMOST TARGET 1: option Rs250.0 (T1 Rs252.65) -> SL moved to cost Rs230.5
+12.0,2026-11-27,09:50:06,EXIT,250.0,63950.0,TARGET 1 HIT at Rs250.0 | P&L 8.5% (Rs585/lot) | High Rs252.5 (+9.5%) | Peak P&L 9.5% | Low Rs230.5 (0.0%)
+13.0,2026-11-27,09:57:03,SIGNAL,82.0,25910.0,"SELL SIGNAL INITIATED (TL) at 09:57:03 | Futures 25910.0 | NIFTY01DEC2625600PE entry Rs82.0 | SL 61.5 | T1 95.1 | T2 108.15 | Trendline support broken, then price crossed the breakout candle low 25913.0"
+13.0,2026-11-27,10:00:11,T1_MOVE,89.85,25940.0,Band moved -> Target 1 95.1 -> 89.85 (80% of band 25890.29)
+13.0,2026-11-27,10:09:19,EXIT,61.5,25969.0,STOP LOSS HIT at Rs61.5 | P&L -25.0% (Rs-1332.0/lot) | High Rs82.4 (+0.5%) | Peak P&L 0.5% | Low Rs61.5 (-25.0%)
+14.0,2026-11-27,10:30:04,SIGNAL,85.95,25892.0,"SELL SIGNAL INITIATED (TL) at 10:30:04 | Futures 25892.0 | NIFTY01DEC2625600PE entry Rs85.95 | SL 64.45 | T1 101.65 | T2 119.15 | Trendline support broken, then price crossed the breakout candle low 25892.3"
+14.0,2026-11-27,10:30:11,T1_MOVE,94.2,25889.0,Band moved -> Target 1 101.65 -> 94.2 (80% of band 25865.35)
+14.0,2026-11-27,10:30:41,NEAR_T1,92.9,25878.0,ALMOST TARGET 1: option Rs92.9 (T1 Rs94.2) -> SL moved to cost Rs85.95
+14.0,2026-11-27,10:30:54,T1,95.1,25871.0,"TARGET 1 HIT at Rs95.1 (+10.6%) -> trailing SL ON, SL Rs85.95"
+14.0,2026-11-27,10:44:21,EXIT,94.2,25885.0,TARGET 1 HIT at Rs94.2 | P&L 9.6% (Rs536/lot) | High Rs102.8 (+19.6%) | Peak P&L 19.6% | Low Rs85.55 (-0.5%)
+15.0,2026-11-27,10:55:14,SIGNAL,230.75,63555.0,"SELL SIGNAL INITIATED (MAIN) at 10:55:14 | Futures 63555.0 | BANKNIFTY26DEC59500PE entry Rs230.75 | SL 173.05 | T1 252.9 | T2 281.5 | Mid band falling, close below + 9EMA falling + Bias Bearish + Volume 2.3x avg"
+16.0,2026-11-27,11:05:13,SIGNAL,79.65,25822.8,"SELL SIGNAL INITIATED (MAIN) at 11:05:13 | Futures 25822.8 | NIFTY01DEC2625500PE entry Rs79.65 | SL 59.75 | T1 90.45 | T2 101.1 | Mid band falling, close below + 9EMA falling + Bias Bearish + Volume 1.6x avg"
+16.0,2026-11-27,11:10:10,T1_MOVE,87.3,25849.1,Band moved -> Target 1 90.45 -> 87.3 (80% of band 25812.69)
+15.0,2026-11-27,11:20:10,T1_MOVE,257.85,63501.0,Band moved -> Target 1 252.9 -> 257.85 (80% of band 63300.06)
+16.0,2026-11-27,11:20:14,T1_MOVE,97.7,25800.0,Band moved -> Target 1 87.3 -> 97.7 (80% of band 25742.4)
+16.0,2026-11-27,11:23:44,NEAR_T1,94.6,25774.9,ALMOST TARGET 1: option Rs94.6 (T1 Rs97.7) -> SL moved to cost Rs79.65
+16.0,2026-11-27,11:25:11,T1_MOVE,100.1,25771.0,Band moved -> Target 1 97.7 -> 100.1 (80% of band 25721.53)
+15.0,2026-11-27,11:25:12,T1_MOVE,264.1,63430.0,Band moved -> Target 1 257.85 -> 264.1 (80% of band 63232.8)
+15.0,2026-11-27,11:30:15,T1_MOVE,252.9,63415.0,Band moved -> Target 1 264.1 -> 252.9 (80% of band 63364.93)
+15.0,2026-11-27,11:30:16,NEAR_T1,251.25,63415.0,ALMOST TARGET 1: option Rs251.25 (T1 Rs252.9) -> SL moved to cost Rs230.75
+15.0,2026-11-27,11:30:48,T1,255.0,63404.0,"TARGET 1 HIT at Rs255.0 (+10.5%) -> trailing SL ON, SL Rs230.75"
+16.0,2026-11-27,11:35:11,T1_MOVE,96.2,25789.9,Band moved -> Target 1 100.1 -> 96.2 (80% of band 25749.05)
+16.0,2026-11-27,11:38:10,EXIT,96.2,25809.9,TARGET 1 HIT at Rs96.2 | P&L 20.8% (Rs1076/lot) | High Rs99.8 (+25.3%) | Peak P&L 25.3% | Low Rs65.55 (-17.7%)
+15.0,2026-11-27,11:39:00,EXIT,252.9,63537.0,TARGET 1 HIT at Rs252.9 | P&L 9.6% (Rs665/lot) | High Rs255.95 (+10.9%) | Peak P&L 10.9% | Low Rs216.9 (-6.0%)
+17.0,2026-11-27,12:05:17,SIGNAL,227.65,63533.2,SELL SIGNAL INITIATED (SHOOTING STAR) at 12:05:17 | Futures 63533.2 | BANKNIFTY26DEC59500PE entry Rs227.65 | SL 170.75 | T1 249.5 | T2 277.75 | Shooting Star candle pattern
+18.0,2026-11-27,12:40:14,SIGNAL,84.15,25783.7,"SELL SIGNAL INITIATED (MAIN) at 12:40:14 | Futures 25783.7 | NIFTY01DEC2625500PE entry Rs84.15 | SL 63.1 | T1 92.25 | T2 103.85 | Mid band falling, close below + 9EMA falling + Bias Bearish + Volume 1.5x avg"
+18.0,2026-11-27,13:00:13,T1_MOVE,92.8,25766.0,Band moved -> Target 1 92.25 -> 92.8 (80% of band 25733.74)
+18.0,2026-11-27,13:05:10,T1_MOVE,92.25,25771.1,Band moved -> Target 1 92.8 -> 92.25 (80% of band 25739.83)
+18.0,2026-11-27,13:07:42,NEAR_T1,90.65,25758.0,ALMOST TARGET 1: option Rs90.65 (T1 Rs92.25) -> SL moved to cost Rs84.15
+18.0,2026-11-27,13:10:13,T1_MOVE,92.75,25754.0,Band moved -> Target 1 92.25 -> 92.75 (80% of band 25734.01)
+18.0,2026-11-27,13:10:34,EXIT,90.65,25769.9,TARGET 1 HIT at Rs90.65 | P&L 7.7% (Rs422/lot) | High Rs91.85 (+9.2%) | Peak P&L 9.2% | Low Rs70.0 (-16.8%)
+19.0,2026-11-27,13:15:11,SIGNAL,97.45,25737.0,"SELL SIGNAL INITIATED (MAIN) at 13:15:11 | Futures 25737.0 | NIFTY01DEC2625500PE entry Rs97.45 | SL 73.1 | T1 106.8 | T2 119.55 | Mid band falling, close below + Lower band falling, close below + 9EMA falling + Bias Bearish + Volume 1.7x avg"
+17.0,2026-11-27,13:30:10,T1_MOVE,251.6,63318.6,Band moved -> Target 1 249.5 -> 251.6 (80% of band 63294.01)
+17.0,2026-11-27,13:30:11,NEAR_T1,247.05,63303.2,ALMOST TARGET 1: option Rs247.05 (T1 Rs251.6) -> SL moved to cost Rs227.65
+19.0,2026-11-27,13:30:14,T1_MOVE,109.0,25730.0,Band moved -> Target 1 106.8 -> 109.0 (80% of band 25695.86)
+20.0,2026-11-27,14:40:13,SIGNAL,228.45,63441.6,SELL SIGNAL INITIATED (SHOOTING STAR) at 14:40:13 | Futures 63441.6 | BANKNIFTY26DEC59500PE entry Rs228.45 | SL 171.35 | T1 250.4 | T2 278.7 | Shooting Star candle pattern
+20.0,2026-11-27,15:00:00,EXIT,236.25,63375.0,TIME EXIT 3 PM at Rs236.25 | P&L 3.4% (Rs234/lot) | High Rs239.1 (+4.7%) | Peak P&L 4.7% (Rs6854 -> Rs7173) | Low Rs228.45 at 14:40:13 (0.0%) | Futures 63375.0
+21.0,2026-11-30,09:20:18,SIGNAL,204.75,63989.0,"BUY SIGNAL INITIATED (TL) at 09:20:18 | Futures 63989.0 | BANKNIFTY26DEC67500CE entry Rs204.75 | SL 153.55 | T1 224.4 | T2 249.8 | Trendline resistance broken, then price crossed the breakout candle high 63980.0 | RSI 77.2 (prev 76.2) - needs RSI >= 50 and rising"
+22.0,2026-11-30,09:20:37,SIGNAL,89.65,25895.3,"BUY SIGNAL INITIATED (TL) at 09:20:37 | Futures 25895.3 | NIFTY01DEC2625900CE entry Rs89.65 | SL 67.25 | T1 98.25 | T2 113.55 | Trendline resistance broken, then price crossed the breakout candle high 25896.0 | RSI 70.0 (prev 69.0) - needs RSI >= 50 and rising"
+21.0,2026-11-30,09:21:46,NEAR_T1,222.2,64075.4,ALMOST TARGET 1: option Rs222.2 (T1 Rs224.4) -> SL moved to cost Rs204.75
+22.0,2026-11-30,09:25:10,T1_MOVE,99.15,25894.8,Band moved -> Target 1 98.25 -> 99.15 (80% of band 25927.3)
+22.0,2026-11-30,09:30:12,T1_MOVE,111.15,25920.0,Band moved -> Target 1 99.15 -> 111.15 (80% of band 25965.53)
+21.0,2026-11-30,09:30:13,T1_MOVE,226.15,64058.8,Band moved -> Target 1 224.4 -> 226.15 (80% of band 64186.61)
+21.0,2026-11-30,09:30:28,T1,227.35,64092.6,"TARGET 1 HIT at Rs227.35 (+11.0%) -> trailing SL ON, SL Rs204.75"
+22.0,2026-11-30,09:34:03,NEAR_T1,107.6,25948.7,ALMOST TARGET 1: option Rs107.6 (T1 Rs111.15) -> SL moved to cost Rs89.65
+22.0,2026-11-30,09:35:10,T1_MOVE,112.55,25958.1,Band moved -> Target 1 111.15 -> 112.55 (80% of band 26012.05)
+22.0,2026-11-30,09:49:18,EXIT,107.6,25930.0,TARGET 1 HIT at Rs107.6 | P&L 20.0% (Rs1167/lot) | High Rs110.95 (+23.8%) | Peak P&L 23.8% | Low Rs83.25 (-7.1%)
+21.0,2026-11-30,09:55:34,EXIT,226.15,64031.0,TARGET 1 HIT at Rs226.15 | P&L 10.5% (Rs642/lot) | High Rs242.3 (+18.3%) | Peak P&L 18.3% | Low Rs203.2 (-0.8%)
+23.0,2026-11-30,10:35:14,SIGNAL,93.85,25918.9,SELL SIGNAL INITIATED (SHOOTING STAR) at 10:35:14 | Futures 25918.9 | NIFTY01DEC2625800PE entry Rs93.85 | SL 70.4 | T1 111.7 | T2 187.7 | Shooting Star candle pattern
+23.0,2026-11-30,10:40:12,T1_MOVE,108.2,25930.1,Band moved -> Target 1 111.7 -> 108.2 (80% of band 25878.73)
+23.0,2026-11-30,10:45:14,T1_MOVE,104.3,25910.3,Band moved -> Target 1 108.2 -> 104.3 (80% of band 25889.97)
+23.0,2026-11-30,10:50:03,NEAR_T1,102.75,25915.0,ALMOST TARGET 1: option Rs102.75 (T1 Rs104.3) -> SL moved to cost Rs93.85
+23.0,2026-11-30,10:50:13,T1_MOVE,131.4,25910.0,Band moved -> Target 1 104.3 -> 131.4 (80% of band 25789.73)
+23.0,2026-11-30,10:52:20,EXIT,102.75,25912.7,TARGET 1 HIT at Rs102.75 | P&L 9.5% (Rs579/lot) | High Rs102.75 (+9.5%) | Peak P&L 9.5% | Low Rs90.0 (-4.1%)
+24.0,2026-11-30,11:04:55,SIGNAL,90.95,25942.0,"BUY SIGNAL INITIATED (TL) at 11:04:55 | Futures 25942.0 | NIFTY01DEC2625900CE entry Rs90.95 | SL 68.2 | T1 99.9 | T2 114.2 | Trendline resistance broken, then price crossed the breakout candle high 25940.0 | RSI 64.2 (prev 63.6) - needs RSI >= 50 and rising"
+24.0,2026-11-30,11:05:12,T1_MOVE,100.95,25944.0,Band moved -> Target 1 99.9 -> 100.95 (80% of band 25971.43)
+24.0,2026-11-30,11:05:12,EXIT,90.4,25944.0,REVERSE SIGNAL at Rs90.4 | P&L -0.6% (Rs-36/lot) | High Rs91.25 (+0.3%) | Peak P&L 0.3% (Rs5912 -> Rs5931) | Low Rs90.4 at 11:05:11 (-0.6%) | Futures 25944.0
+25.0,2026-11-30,11:05:14,SIGNAL,84.9,25944.0,SELL SIGNAL INITIATED (HANGING MAN) at 11:05:14 | Futures 25944.0 | NIFTY01DEC2625800PE entry Rs84.9 | SL 63.7 | T1 93.55 | T2 118.35 | Hanging Man candle pattern
+26.0,2026-11-30,11:05:35,SIGNAL,209.2,64099.0,"BUY SIGNAL INITIATED (TL) at 11:05:35 | Futures 64099.0 | BANKNIFTY26DEC67500CE entry Rs209.2 | SL 156.9 | T1 229.3 | T2 255.2 | Trendline resistance broken, then price crossed the breakout candle high 64098.8 | RSI 62.7 (prev 62.7) - needs RSI >= 50 and rising"
+25.0,2026-11-30,11:10:13,T1_MOVE,93.1,25937.8,Band moved -> Target 1 93.55 -> 93.1 (80% of band 25918.45)
+25.0,2026-11-30,11:15:11,EXIT,79.65,25951.0,REVERSE SIGNAL at Rs79.65 | P&L -6.2% (Rs-341/lot) | High Rs89.65 (+5.6%) | Peak P&L 5.6% (Rs5518 -> Rs5827) | Low Rs78.4 at 11:14:54 (-7.7%) | Futures 25951.0
+27.0,2026-11-30,11:15:12,SIGNAL,94.6,25951.0,"BUY SIGNAL INITIATED (MAIN) at 11:15:12 | Futures 25951.0 | NIFTY01DEC2625900CE entry Rs94.6 | SL 70.95 | T1 103.7 | T2 115.4 | Mid band rising, close above + 9EMA rising + Bias Bullish + Volume 1.3x avg"
+27.0,2026-11-30,12:04:11,NEAR_T1,103.3,25981.0,ALMOST TARGET 1: option Rs103.3 (T1 Rs103.7) -> SL moved to cost Rs94.6
+27.0,2026-11-30,12:09:52,T1,105.25,25992.0,"TARGET 1 HIT at Rs105.25 (+11.3%) -> trailing SL ON, SL Rs94.6"
+28.0,2026-11-30,12:50:19,SIGNAL,236.0,64328.0,"BUY SIGNAL INITIATED (TL) at 12:50:19 | Futures 64328.0 | BANKNIFTY26DEC67500CE entry Rs236.0 | SL 177.0 | T1 258.65 | T2 287.9 | Trendline resistance broken, then price crossed the breakout candle high 64318.6 | RSI 73.5 (prev 73.0) - needs RSI >= 50 and rising"
+28.0,2026-11-30,12:55:11,EXIT,234.65,64320.0,REVERSE SIGNAL at Rs234.65 | P&L -0.6% (Rs-40/lot) | High Rs247.05 (+4.7%) | Peak P&L 4.7% (Rs7080 -> Rs7412) | Low Rs234.0 at 12:55:03 (-0.8%) | Futures 64320.0
+29.0,2026-11-30,12:55:12,SIGNAL,214.5,64320.0,SELL SIGNAL INITIATED (SHOOTING STAR) at 12:55:12 | Futures 64320.0 | BANKNIFTY26DEC60500PE entry Rs214.5 | SL 160.9 | T1 235.1 | T2 261.7 | Shooting Star candle pattern
+30.0,2026-11-30,12:58:26,SIGNAL,220.35,64320.0,SELL SIGNAL INITIATED (SHOOTING STAR) at 12:58:26 | Futures 64320.0 | BANKNIFTY26DEC60500PE entry Rs220.35 | SL 165.25 | T1 241.5 | T2 268.85 | Shooting Star candle pattern
+31.0,2026-11-30,13:05:11,SIGNAL,82.5,26039.9,SELL SIGNAL INITIATED (HANGING MAN) at 13:05:11 | Futures 26039.9 | NIFTY01DEC2625900PE entry Rs82.5 | SL 61.9 | T1 102.15 | T2 136.75 | Hanging Man candle pattern
+31.0,2026-11-30,13:10:14,T1_MOVE,100.7,26037.2,Band moved -> Target 1 102.15 -> 100.7 (80% of band 25989.61)
+30.0,2026-11-30,13:10:17,EXIT,214.0,64339.2,REVERSE SIGNAL at Rs214.0 | P&L -2.9% (Rs-190/lot) | High Rs220.5 (+0.1%) | Peak P&L 0.1% (Rs6610 -> Rs6615) | Low Rs210.0 at 13:07:18 (-4.7%) | Futures 64339.2
+32.0,2026-11-30,13:10:17,SIGNAL,238.7,64339.0,"BUY SIGNAL INITIATED (MAIN) at 13:10:17 | Futures 64339.0 | BANKNIFTY26DEC67500CE entry Rs238.7 | SL 179.0 | T1 261.6 | T2 291.2 | Mid band rising, close above + 9EMA rising + Bias Bullish + Volume 1.3x avg"
+31.0,2026-11-30,13:15:12,T1_MOVE,98.8,26041.5,Band moved -> Target 1 100.7 -> 98.8 (80% of band 25994.81)
+31.0,2026-11-30,13:20:11,T1_MOVE,96.55,26070.0,Band moved -> Target 1 98.8 -> 96.55 (80% of band 26001.03)
+31.0,2026-11-30,13:20:11,EXIT,67.9,26071.1,REVERSE SIGNAL at Rs67.9 | P&L -17.7% (Rs-949/lot) | High Rs84.2 (+2.1%) | Peak P&L 2.1% (Rs5362 -> Rs5473) | Low Rs65.6 at 13:17:42 (-20.5%) | Futures 26071.1
+33.0,2026-11-30,13:20:12,SIGNAL,94.35,26071.1,"BUY SIGNAL INITIATED (MAIN) at 13:20:12 | Futures 26071.1 | NIFTY01DEC2626000CE entry Rs94.35 | SL 70.75 | T1 109.0 | T2 122.1 | Mid band rising, close above + 9EMA rising + Bias Bullish + Volume 2.8x avg"
+33.0,2026-11-30,13:25:14,T1_MOVE,103.4,26071.3,Band moved -> Target 1 109.0 -> 103.4 (80% of band 26080.88)
+33.0,2026-11-30,13:25:16,T1,95.45,26071.3,"TARGET 1 HIT at Rs95.45 (+1.2%) -> trailing SL ON, SL Rs94.35"
+33.0,2026-11-30,13:30:01,EXIT,103.4,26075.0,TARGET 1 HIT at Rs103.4 | P&L 9.6% (Rs588/lot) | High Rs104.3 (+10.5%) | Peak P&L 10.5% | Low Rs92.9 (-1.5%)
+32.0,2026-11-30,13:30:13,EXIT,237.25,64322.0,REVERSE SIGNAL at Rs237.25 | P&L -0.6% (Rs-43/lot) | High Rs255.85 (+7.2%) | Peak P&L 7.2% (Rs7161 -> Rs7676) | Low Rs237.25 at 13:30:11 (-0.6%) | Futures 64322.0
+34.0,2026-11-30,13:30:14,SIGNAL,217.0,64322.0,SELL SIGNAL INITIATED (SHOOTING STAR) at 13:30:14 | Futures 64322.0 | BANKNIFTY26DEC60500PE entry Rs217.0 | SL 162.75 | T1 237.85 | T2 264.75 | Shooting Star candle pattern
+34.0,2026-11-30,13:45:16,EXIT,215.75,64380.0,REVERSE SIGNAL at Rs215.75 | P&L -0.6% (Rs-38/lot) | High Rs220.0 (+1.4%) | Peak P&L 1.4% (Rs6510 -> Rs6600) | Low Rs214.4 at 13:30:44 (-1.2%) | Futures 64380.0
+35.0,2026-11-30,13:45:17,SIGNAL,240.2,64380.0,"BUY SIGNAL INITIATED (TL) at 13:45:17 | Futures 64380.0 | BANKNIFTY26DEC67500CE entry Rs240.2 | SL 180.15 | T1 263.25 | T2 293.05 | Trendline resistance broken, then price crossed the breakout candle high 64366.0 | RSI 69.1 (prev 66.6) - needs RSI >= 50 and rising"
+36.0,2026-12-01,09:35:13,SIGNAL,225.7,64645.0,SELL SIGNAL INITIATED (SHOOTING STAR) at 09:35:13 | Futures 64645.0 | BANKNIFTY26DEC61000PE entry Rs225.7 | SL 169.25 | T1 257.6 | T2 304.75 | Shooting Star candle pattern
+36.0,2026-12-01,09:40:10,T1_MOVE,255.4,64663.0,Band moved -> Target 1 257.6 -> 255.4 (80% of band 64341.46)
+37.0,2026-12-01,09:50:19,SIGNAL,77.75,26090.0,"SELL SIGNAL INITIATED (TL) at 09:50:19 | Futures 26090.0 | NIFTY08DEC2625600PE entry Rs77.75 | SL 58.3 | T1 87.75 | T2 99.0 | Trendline support broken, then price crossed the breakout candle low 26098.0 | RSI 47.8 (prev 50.3) - needs RSI <= 50 and falling"
+37.0,2026-12-01,09:55:11,T1_MOVE,87.0,26077.2,Band moved -> Target 1 87.75 -> 87.0 (80% of band 26034.54)
+37.0,2026-12-01,10:00:14,T1_MOVE,85.2,26098.7,Band moved -> Target 1 87.0 -> 85.2 (80% of band 26044.98)
+37.0,2026-12-01,10:02:02,NEAR_T1,84.15,26074.8,NEAR TARGET 1 at Rs84.15 (planned T1 Rs85.2) -> Target 1 modified to Rs84.15 and recorded | SL moved to cost Rs77.75
+37.0,2026-12-01,10:05:43,T1,85.55,26070.0,"TARGET 1 HIT at Rs85.55 (+10.0%) -> trailing SL ON, SL Rs77.75"
+37.0,2026-12-01,10:15:35,EXIT,84.15,26097.0,TARGET 1 HIT at Rs84.15 | P&L 8.2% (Rs416/lot) | High Rs87.95 (+13.1%) | Peak P&L 13.1% (Rs5054 -> Rs5717) | Low Rs74.3 at 09:59:06 (-4.4%) | Futures 26097.0
+38.0,2026-12-01,10:55:14,SIGNAL,93.3,26030.0,BUY SIGNAL INITIATED (HAMMER) at 10:55:14 | Futures 26030.0 | NIFTY08DEC2626300CE entry Rs93.3 | SL 69.95 | T1 104.55 | T2 130.3 | Hammer candle pattern
+38.0,2026-12-01,11:00:14,T1_MOVE,103.6,26015.0,Band moved -> Target 1 104.55 -> 103.6 (80% of band 26079.28)
+38.0,2026-12-01,11:05:11,T1_MOVE,102.75,26028.9,Band moved -> Target 1 103.6 -> 102.75 (80% of band 26075.47)
+38.0,2026-12-01,11:10:14,T1_MOVE,102.25,26015.0,Band moved -> Target 1 102.75 -> 102.25 (80% of band 26068.68)
+39.0,2026-12-01,11:17:09,SIGNAL,216.0,64470.0,"BUY SIGNAL INITIATED (TL) at 11:17:09 | Futures 64470.0 | BANKNIFTY26DEC67800CE entry Rs216.0 | SL 162.0 | T1 236.75 | T2 263.5 | Trendline resistance broken, then price crossed the breakout candle high 64454.0 | RSI 55.7 (prev 52.4) - needs RSI >= 50 and rising"
+39.0,2026-12-01,11:25:14,EXIT,211.55,64440.2,REVERSE SIGNAL at Rs211.55 | P&L -2.1% (Rs-133/lot) | High Rs218.3 (+1.1%) | Peak P&L 1.1% (Rs6480 -> Rs6549) | Low Rs208.0 at 11:21:22 (-3.7%) | Futures 64440.2
+40.0,2026-12-01,11:25:15,SIGNAL,239.5,64440.2,SELL SIGNAL INITIATED (HANGING MAN) at 11:25:15 | Futures 64440.2 | BANKNIFTY26DEC61000PE entry Rs239.5 | SL 179.6 | T1 262.5 | T2 292.2 | Hanging Man candle pattern
+38.0,2026-12-01,12:09:00,NEAR_T1,101.4,26052.0,NEAR TARGET 1 at Rs101.4 (planned T1 Rs102.25) -> Target 1 modified to Rs101.4 and recorded | SL moved to cost Rs93.3
+40.0,2026-12-01,12:10:12,EXIT,212.35,64620.0,REVERSE SIGNAL at Rs212.35 | P&L -11.3% (Rs-815/lot) | High Rs250.0 (+4.4%) | Peak P&L 4.4% (Rs7185 -> Rs7500) | Low Rs212.35 at 12:10:05 (-11.3%) | Futures 64620.0
+41.0,2026-12-01,12:10:13,SIGNAL,210.7,64634.8,"BUY SIGNAL INITIATED (MAIN) at 12:10:13 | Futures 64634.8 | BANKNIFTY26DEC68000CE entry Rs210.7 | SL 158.0 | T1 230.95 | T2 257.05 | Mid band rising, close above + Upper band rising, close above + 9EMA rising + Bias Bullish + Volume 1.6x avg"
+38.0,2026-12-01,12:15:08,T1,102.6,26064.3,"TARGET 1 HIT at Rs102.6 (+10.0%) -> trailing SL ON, SL Rs93.3"
+41.0,2026-12-01,12:20:13,T1_MOVE,231.1,64688.4,Band moved -> Target 1 230.95 -> 231.1 (80% of band 64752.31)
+41.0,2026-12-01,12:24:22,NEAR_T1,227.75,64770.0,NEAR TARGET 1 at Rs227.75 (planned T1 Rs231.1) -> Target 1 modified to Rs227.75 and recorded | SL moved to cost Rs210.7
+41.0,2026-12-01,12:33:03,EXIT,227.75,64700.0,TARGET 1 HIT at Rs227.75 | P&L 8.1% (Rs512/lot) | High Rs232.35 (+10.3%) | Peak P&L 10.3% (Rs6321 -> Rs6970) | Low Rs206.1 at 12:11:48 (-2.2%) | Futures 64700.0
+42.0,2026-12-01,12:35:11,SIGNAL,208.9,64739.8,SELL SIGNAL INITIATED (REV) at 12:35:11 | Futures 64739.8 | BANKNIFTY26DEC61000PE entry Rs208.9 | SL 156.7 | T1 228.95 | T2 267.1 | Trend reversal pattern (band pierce + confirm candle) + OI + Volume 1.9x avg
+38.0,2026-12-01,12:40:05,EXIT,101.4,26043.8,TARGET 1 HIT at Rs101.4 | P&L 8.7% (Rs527/lot) | High Rs120.65 (+29.3%) | Peak P&L 29.3% (Rs6064 -> Rs7842) | Low Rs82.2 at 11:28:48 (-11.9%) | Futures 26043.8
+43.0,2026-12-01,12:40:13,SIGNAL,78.4,26043.3,SELL SIGNAL INITIATED (REV) at 12:40:13 | Futures 26043.3 | NIFTY08DEC2625600PE entry Rs78.4 | SL 58.8 | T1 94.85 | T2 107.8 | Trend reversal pattern (band pierce + confirm candle) + OI + Volume 2.2x avg
+43.0,2026-12-01,12:45:14,T1_MOVE,94.45,26035.5,Band moved -> Target 1 94.85 -> 94.45 (80% of band 25964.11)
+42.0,2026-12-01,12:50:13,T1_MOVE,248.55,64510.2,Band moved -> Target 1 228.95 -> 248.55 (80% of band 64296.27)
+43.0,2026-12-01,12:51:49,NEAR_T1,91.75,26011.3,NEAR TARGET 1 at Rs91.75 (planned T1 Rs94.45) -> Target 1 modified to Rs91.75 and recorded | SL moved to cost Rs78.4
+43.0,2026-12-01,12:52:32,T1,95.35,26002.6,"TARGET 1 HIT at Rs95.35 (+21.6%) -> trailing SL ON, SL Rs78.4"
+42.0,2026-12-01,12:55:10,T1_MOVE,247.8,64460.0,Band moved -> Target 1 248.55 -> 247.8 (80% of band 64304.1)
+42.0,2026-12-01,13:00:13,T1_MOVE,247.4,64485.0,Band moved -> Target 1 247.8 -> 247.4 (80% of band 64308.71)
+42.0,2026-12-01,13:05:11,T1_MOVE,246.15,64534.6,Band moved -> Target 1 247.4 -> 246.15 (80% of band 64321.72)
+42.0,2026-12-01,13:05:16,EXIT,224.8,64534.6,REVERSE SIGNAL at Rs224.8 | P&L 7.6% (Rs477/lot) | High Rs233.1 (+11.6%) | Peak P&L 11.6% (Rs6267 -> Rs6993) | Low Rs207.15 at 12:35:57 (-0.8%) | Futures 64534.6
+44.0,2026-12-01,13:05:18,SIGNAL,203.95,64534.6,"BUY SIGNAL INITIATED (TL) at 13:05:18 | Futures 64534.6 | BANKNIFTY26DEC68000CE entry Rs203.95 | SL 152.95 | T1 234.25 | T2 262.2 | Trendline resistance broken, then price crossed the breakout candle high 64524.8 | RSI 50.1 (prev 49.3) - needs RSI >= 50 and rising"
+44.0,2026-12-01,13:10:10,T1_MOVE,233.1,64580.0,Band moved -> Target 1 234.25 -> 233.1 (80% of band 64789.58)
+43.0,2026-12-01,13:10:43,EXIT,91.75,26039.4,TARGET 1 HIT at Rs91.75 | P&L 17.0% (Rs868/lot) | High Rs95.35 (+21.6%) | Peak P&L 21.6% (Rs5096 -> Rs6198) | Low Rs75.0 at 12:41:51 (-4.3%) | Futures 26039.4
+45.0,2026-12-01,13:10:43,SIGNAL,94.0,26039.4,"BUY SIGNAL INITIATED (TL) at 13:10:43 | Futures 26039.4 | NIFTY08DEC2626300CE entry Rs94.0 | SL 70.5 | T1 108.05 | T2 122.15 | Trendline resistance broken, then price crossed the breakout candle high 26045.1 | RSI 51.2 (prev 50.1) - needs RSI >= 50 and rising"
+45.0,2026-12-01,13:15:11,T1_MOVE,108.15,26036.8,Band moved -> Target 1 108.05 -> 108.15 (80% of band 26111.5)
+44.0,2026-12-01,13:15:12,T1_MOVE,233.0,64550.2,Band moved -> Target 1 233.1 -> 233.0 (80% of band 64788.51)
+44.0,2026-12-01,13:20:09,T1_MOVE,233.15,64579.0,Band moved -> Target 1 233.0 -> 233.15 (80% of band 64789.63)
+45.0,2026-12-01,13:25:12,T1_MOVE,108.05,26034.8,Band moved -> Target 1 108.15 -> 108.05 (80% of band 26111.06)
+44.0,2026-12-01,13:25:14,T1_MOVE,232.8,64559.0,Band moved -> Target 1 233.15 -> 232.8 (80% of band 64786.86)
+44.0,2026-12-01,13:30:10,T1_MOVE,232.45,64570.0,Band moved -> Target 1 232.8 -> 232.45 (80% of band 64783.57)
+45.0,2026-12-01,13:30:14,T1_MOVE,107.95,26045.8,Band moved -> Target 1 108.05 -> 107.95 (80% of band 26110.61)
+45.0,2026-12-01,13:35:11,T1_MOVE,107.85,26045.0,Band moved -> Target 1 107.95 -> 107.85 (80% of band 26110.24)
+44.0,2026-12-01,13:35:13,T1_MOVE,232.2,64578.0,Band moved -> Target 1 232.45 -> 232.2 (80% of band 64781.59)
+44.0,2026-12-01,13:40:11,T1_MOVE,223.55,64569.2,Band moved -> Target 1 232.2 -> 223.55 (80% of band 64598.85)
+45.0,2026-12-01,13:40:15,T1_MOVE,107.55,26030.1,Band moved -> Target 1 107.85 -> 107.55 (80% of band 26108.8)
+45.0,2026-12-01,13:45:13,T1_MOVE,103.0,26027.0,Band moved -> Target 1 107.55 -> 103.0 (80% of band 26048.69)
+44.0,2026-12-01,13:51:58,EXIT,192.5,64476.2,REVERSE SIGNAL at Rs192.5 | P&L -5.6% (Rs-343/lot) | High Rs215.0 (+5.4%) | Peak P&L 5.4% (Rs6118 -> Rs6450) | Low Rs192.15 at 13:50:06 (-5.8%) | Futures 64476.2
+46.0,2026-12-01,13:51:59,SIGNAL,226.55,64476.0,"SELL SIGNAL INITIATED (TL) at 13:51:59 | Futures 64476.0 | BANKNIFTY26DEC61000PE entry Rs226.55 | SL 169.9 | T1 248.3 | T2 276.4 | Trendline support broken, then price crossed the breakout candle low 64480.0 | RSI 43.6 (prev 45.6) - needs RSI <= 50 and falling"
+45.0,2026-12-01,13:52:07,EXIT,80.5,26004.5,REVERSE SIGNAL at Rs80.5 | P&L -14.4% (Rs-878/lot) | High Rs96.9 (+3.1%) | Peak P&L 3.1% (Rs6110 -> Rs6298) | Low Rs80.5 at 13:52:05 (-14.4%) | Futures 26004.5
+47.0,2026-12-01,13:52:08,SIGNAL,93.85,26005.5,"SELL SIGNAL INITIATED (TL) at 13:52:08 | Futures 26005.5 | NIFTY08DEC2625600PE entry Rs93.85 | SL 70.4 | T1 102.85 | T2 114.5 | Trendline support broken, then price crossed the breakout candle low 26005.0 | RSI 40.0 (prev 41.3) - needs RSI <= 50 and falling"
+47.0,2026-12-01,14:31:23,EXIT,70.3,26076.1,STOP LOSS HIT at Rs70.3 | P&L -25.1% (Rs-1531/lot) | High Rs93.85 (+0.0%) | Peak P&L 0.0% (Rs6100 -> Rs6100) | Low Rs70.3 at 14:31:23 (-25.1%) | Futures 26076.1
+48.0,2026-12-01,14:35:15,SIGNAL,72.1,26067.0,"BUY SIGNAL INITIATED (MAIN) at 14:35:15 | Futures 26067.0 | NIFTY08DEC2626400CE entry Rs72.1 | SL 54.05 | T1 79.0 | T2 87.95 | Mid band rising, close above + Upper band rising, close above + 9EMA rising + Bias Bullish + Volume 1.8x avg"
+48.0,2026-12-01,14:40:13,EXIT,72.4,26079.0,REVERSE SIGNAL at Rs72.4 | P&L 0.4% (Rs20/lot) | High Rs75.75 (+5.1%) | Peak P&L 5.1% (Rs4686 -> Rs4924) | Low Rs70.6 at 14:39:29 (-2.1%) | Futures 26079.0
+49.0,2026-12-01,14:40:13,SIGNAL,94.1,26079.0,SELL SIGNAL INITIATED (SHOOTING STAR) at 14:40:13 | Futures 26079.0 | NIFTY08DEC2625700PE entry Rs94.1 | SL 70.55 | T1 103.15 | T2 114.8 | Shooting Star candle pattern
+46.0,2026-12-01,15:00:00,EXIT,220.0,64537.6,TIME EXIT 3 PM at Rs220.0 | P&L -2.9% (Rs-197/lot) | High Rs235.5 (+4.0%) | Peak P&L 4.0% (Rs6796 -> Rs7065) | Low Rs210.0 at 14:37:14 (-7.3%) | Futures 64537.6
+49.0,2026-12-01,15:00:00,EXIT,96.5,26065.4,TIME EXIT 3 PM at Rs96.5 | P&L 2.6% (Rs156/lot) | High Rs99.0 (+5.2%) | Peak P&L 5.2% (Rs6116 -> Rs6435) | Low Rs92.95 at 14:42:57 (-1.2%) | Futures 26065.4
+50.0,2026-12-02,09:20:19,SIGNAL,94.7,25780.1,"SELL SIGNAL INITIATED (TL) at 09:20:19 | Futures 25780.1 | NIFTY08DEC2625400PE entry Rs94.7 | SL 71.0 | T1 103.8 | T2 115.55 | Trendline support broken, then price crossed the breakout candle low 25787.7 | RSI 16.7 (prev 17.7) - needs RSI <= 50 and falling"
+51.0,2026-12-02,09:21:01,SIGNAL,234.5,63901.8,"SELL SIGNAL INITIATED (TL) at 09:21:01 | Futures 63901.8 | BANKNIFTY26DEC60500PE entry Rs234.5 | SL 175.9 | T1 257.0 | T2 286.1 | Trendline support broken, then price crossed the breakout candle low 63912.2 | RSI 18.1 (prev 19.3) - needs RSI <= 50 and falling"
+50.0,2026-12-02,09:25:11,EXIT,88.15,25810.0,REVERSE SIGNAL at Rs88.15 | P&L -6.9% (Net Rs-491.0/lot after brokerage Rs65.0) | High Rs99.0 (+4.5%) | Peak P&L 4.5% (Rs6156 -> Rs6435) | Low Rs85.75 at 09:24:43 (-9.5%) | Futures 25810.0
+52.0,2026-12-02,09:25:12,SIGNAL,79.3,25810.0,BUY SIGNAL INITIATED (HAMMER) at 09:25:12 | Futures 25810.0 | NIFTY08DEC2626100CE entry Rs79.3 | SL 59.45 | T1 92.6 | T2 138.7 | Hammer candle pattern
+52.0,2026-12-02,09:30:10,T1_MOVE,86.9,25760.0,Band moved -> Target 1 92.6 -> 86.9 (80% of band 25819.0)
+52.0,2026-12-02,09:35:13,T1_MOVE,111.0,25772.4,Band moved -> Target 1 86.9 -> 111.0 (80% of band 26016.74)
+51.0,2026-12-02,09:35:14,T1_MOVE,264.65,63891.0,Band moved -> Target 1 257.0 -> 264.65 (80% of band 63613.4)
+51.0,2026-12-02,09:40:12,T1_MOVE,277.25,63834.8,Band moved -> Target 1 264.65 -> 277.25 (80% of band 63492.65)
+51.0,2026-12-02,09:45:14,T1_MOVE,257.0,63838.0,Band moved -> Target 1 277.25 -> 257.0 (80% of band 63706.73)
+51.0,2026-12-02,09:50:13,T1_MOVE,262.35,63821.0,Band moved -> Target 1 257.0 -> 262.35 (80% of band 63635.44)
+51.0,2026-12-02,09:55:10,T1_MOVE,268.95,63812.6,Band moved -> Target 1 262.35 -> 268.95 (80% of band 63572.22)
+52.0,2026-12-02,09:55:14,T1_MOVE,110.0,25735.2,Band moved -> Target 1 111.0 -> 110.0 (80% of band 25959.97)
+52.0,2026-12-02,10:00:12,T1_MOVE,106.7,25738.5,Band moved -> Target 1 110.0 -> 106.7 (80% of band 25943.65)
+51.0,2026-12-02,10:00:14,T1_MOVE,275.0,63788.2,Band moved -> Target 1 268.95 -> 275.0 (80% of band 63514.12)
+52.0,2026-12-02,10:05:10,T1_MOVE,103.45,25745.0,Band moved -> Target 1 106.7 -> 103.45 (80% of band 25927.38)
+51.0,2026-12-02,10:05:11,T1_MOVE,280.4,63760.2,Band moved -> Target 1 275.0 -> 280.4 (80% of band 63462.43)
+51.0,2026-12-02,10:05:11,EXIT,242.7,63760.2,REVERSE SIGNAL at Rs242.7 | P&L 3.5% (Net Rs186.0/lot after brokerage Rs60.0) | High Rs254.0 (+8.3%) | Peak P&L 8.3% (Rs7035 -> Rs7620) | Low Rs225.85 at 09:24:43 (-3.7%) | Futures 63760.2
+53.0,2026-12-02,10:05:11,SIGNAL,215.45,63760.2,BUY SIGNAL INITIATED (HAMMER) at 10:05:11 | Futures 63760.2 | BANKNIFTY26DEC67000CE entry Rs215.45 | SL 161.6 | T1 267.35 | T2 395.55 | Hammer candle pattern
+52.0,2026-12-02,10:08:41,EXIT,59.4,25725.1,STOP LOSS HIT at Rs59.4 | P&L -25.1% (Net Rs-1359.0/lot after brokerage Rs65.0) | High Rs79.3 (+0.0%) | Peak P&L 0.0% (Rs5154 -> Rs5154) | Low Rs59.4 at 10:08:41 (-25.1%) | Futures 25725.1
+53.0,2026-12-02,10:10:14,T1_MOVE,261.95,63670.0,Band moved -> Target 1 267.35 -> 261.95 (80% of band 64168.08)
+53.0,2026-12-02,10:15:12,T1_MOVE,256.45,63615.6,Band moved -> Target 1 261.95 -> 256.45 (80% of band 64123.53)
+53.0,2026-12-02,10:20:15,T1_MOVE,250.85,63612.6,Band moved -> Target 1 256.45 -> 250.85 (80% of band 64078.04)
+53.0,2026-12-02,10:20:15,EXIT,196.4,63612.6,REVERSE SIGNAL at Rs196.4 | P&L -8.8% (Net Rs-631.0/lot after brokerage Rs60.0) | High Rs215.45 (+0.0%) | Peak P&L 0.0% (Rs6464 -> Rs6464) | Low Rs194.0 at 10:17:26 (-10.0%) | Futures 63612.6
+54.0,2026-12-02,10:20:15,SIGNAL,205.2,63612.6,"SELL SIGNAL INITIATED (MAIN) at 10:20:15 | Futures 63612.6 | BANKNIFTY26DEC60000PE entry Rs205.2 | SL 153.9 | T1 236.9 | T2 291.2 | Mid band falling, close below + 9EMA falling + Bias Bearish + Volume 2.3x avg"
+54.0,2026-12-02,10:25:13,T1_MOVE,240.6,63622.2,Band moved -> Target 1 236.9 -> 240.6 (80% of band 63256.23)
+54.0,2026-12-02,10:30:10,T1_MOVE,241.6,63660.0,Band moved -> Target 1 240.6 -> 241.6 (80% of band 63245.98)
+54.0,2026-12-02,10:35:13,T1_MOVE,241.0,63676.0,Band moved -> Target 1 241.6 -> 241.0 (80% of band 63251.96)
+54.0,2026-12-02,10:40:10,T1_MOVE,238.2,63662.0,Band moved -> Target 1 241.0 -> 238.2 (80% of band 63281.8)
+54.0,2026-12-02,10:45:15,T1_MOVE,235.4,63612.6,Band moved -> Target 1 238.2 -> 235.4 (80% of band 63311.22)
+55.0,2026-12-02,10:50:10,SIGNAL,80.2,25668.3,"SELL SIGNAL INITIATED (MAIN) at 10:50:10 | Futures 25668.3 | NIFTY08DEC2625200PE entry Rs80.2 | SL 60.15 | T1 93.95 | T2 105.4 | Mid band falling, close below + 9EMA falling + Bias Bearish + Volume 1.8x avg"
+54.0,2026-12-02,10:50:13,T1_MOVE,229.9,63583.4,Band moved -> Target 1 235.4 -> 229.9 (80% of band 63369.16)
+54.0,2026-12-02,10:55:10,T1_MOVE,224.9,63605.8,Band moved -> Target 1 229.9 -> 224.9 (80% of band 63508.86)
+55.0,2026-12-02,10:55:13,T1_MOVE,87.9,25690.0,Band moved -> Target 1 93.95 -> 87.9 (80% of band 25671.82)
+55.0,2026-12-02,11:29:38,EXIT,59.25,25739.5,STOP LOSS HIT at Rs59.25 | P&L -26.1% (Net Rs-1427.0/lot after brokerage Rs65.0) | High Rs83.0 (+3.5%) | Peak P&L 3.5% (Rs5213 -> Rs5395) | Low Rs59.25 at 11:29:38 (-26.1%) | Futures 25739.5
+56.0,2026-12-02,11:54:47,SIGNAL,92.05,25694.7,"SELL SIGNAL INITIATED (TL) at 11:54:47 | Futures 25694.7 | NIFTY08DEC2625300PE entry Rs92.05 | SL 69.05 | T1 100.9 | T2 112.3 | Trendline support broken, then price crossed the breakout candle low 25700.0 | RSI 34.9 (prev 35.7) - needs RSI <= 50 and falling"
+56.0,2026-12-02,12:01:21,NEAR_T1,100.2,25675.0,NEAR TARGET 1 at Rs100.2 (planned T1 Rs100.9) -> Target 1 modified to Rs100.2 and recorded | SL moved to cost Rs92.05
+56.0,2026-12-02,12:02:23,T1,100.9,25670.0,"TARGET 1 HIT at Rs100.9 (+9.6%) -> trailing SL ON, SL Rs92.05"
+56.0,2026-12-02,12:10:13,EXIT,100.2,25679.0,TARGET 1 HIT at Rs100.2 | P&L 8.9% (Net Rs465.0/lot after brokerage Rs65.0) | High Rs104.4 (+13.4%) | Peak P&L 13.4% (Rs5983 -> Rs6786) | Low Rs90.55 at 11:54:50 (-1.6%) | Futures 25679.0
+57.0,2026-12-02,12:10:14,SIGNAL,91.85,25673.8,BUY SIGNAL INITIATED (HAMMER) at 12:10:14 | Futures 25673.8 | NIFTY08DEC2625900CE entry Rs91.85 | SL 68.9 | T1 100.65 | T2 113.4 | Hammer candle pattern
+57.0,2026-12-02,12:13:01,NEAR_T1,99.4,25709.9,NEAR TARGET 1 at Rs99.4 (planned T1 Rs100.65) -> Target 1 modified to Rs99.4 and recorded | SL moved to cost Rs91.85
+57.0,2026-12-02,12:15:18,EXIT,99.4,25687.6,TARGET 1 HIT at Rs99.4 | P&L 8.2% (Net Rs426.0/lot after brokerage Rs65.0) | High Rs99.4 (+8.2%) | Peak P&L 8.2% (Rs5970 -> Rs6461) | Low Rs91.75 at 12:10:33 (-0.1%) | Futures 25687.6
+58.0,2026-12-02,12:20:13,SIGNAL,93.75,25678.3,"SELL SIGNAL INITIATED (MAIN) at 12:20:13 | Futures 25678.3 | NIFTY08DEC2625300PE entry Rs93.75 | SL 70.3 | T1 102.75 | T2 114.4 | Mid band falling, close below + 9EMA falling + Bias Bearish + Volume 2.7x avg"
+54.0,2026-12-02,12:36:14,EXIT,191.5,63694.0,REVERSE SIGNAL at Rs191.5 | P&L -6.7% (Net Rs-471.0/lot after brokerage Rs60.0) | High Rs220.15 (+7.3%) | Peak P&L 7.3% (Rs6156 -> Rs6604) | Low Rs183.3 at 11:43:35 (-10.7%) | Futures 63694.0
+59.0,2026-12-02,12:36:16,SIGNAL,246.3,63694.0,"BUY SIGNAL INITIATED (TL) at 12:36:16 | Futures 63694.0 | BANKNIFTY26DEC66600CE entry Rs246.3 | SL 184.75 | T1 344.8 | T2 492.6 | Trendline resistance broken, then price crossed the breakout candle high 63679.6 | RSI 50.2 (prev 48.0) - needs RSI >= 50 and rising"
+58.0,2026-12-02,12:47:07,EXIT,70.25,25760.0,STOP LOSS HIT at Rs70.25 | P&L -25.1% (Net Rs-1593.0/lot after brokerage Rs65.0) | High Rs94.8 (+1.1%) | Peak P&L 1.1% (Rs6094 -> Rs6162) | Low Rs70.25 at 12:47:07 (-25.1%) | Futures 25760.0
+59.0,2026-12-02,12:50:12,EXIT,257.2,63750.4,REVERSE SIGNAL at Rs257.2 | P&L 4.4% (Net Rs267.0/lot after brokerage Rs60.0) | High Rs269.0 (+9.2%) | Peak P&L 9.2% (Rs7389 -> Rs8070) | Low Rs246.3 at 12:36:16 (0.0%) | Futures 63750.4
+60.0,2026-12-02,12:50:13,SIGNAL,240.3,63750.4,SELL SIGNAL INITIATED (SHOOTING STAR) at 12:50:13 | Futures 63750.4 | BANKNIFTY26DEC60500PE entry Rs240.3 | SL 180.25 | T1 263.35 | T2 293.15 | Shooting Star candle pattern
+61.0,2026-12-02,13:20:13,SIGNAL,89.85,25772.2,SELL SIGNAL INITIATED (SHOOTING STAR) at 13:20:13 | Futures 25772.2 | NIFTY08DEC2625400PE entry Rs89.85 | SL 67.4 | T1 100.05 | T2 120.4 | Shooting Star candle pattern
+61.0,2026-12-02,13:22:12,NEAR_T1,98.25,25754.3,NEAR TARGET 1 at Rs98.25 (planned T1 Rs100.05) -> Target 1 modified to Rs98.25 and recorded | SL moved to cost Rs89.85
+61.0,2026-12-02,13:23:42,EXIT,98.25,25765.0,TARGET 1 HIT at Rs98.25 | P&L 9.3% (Net Rs481.0/lot after brokerage Rs65.0) | High Rs98.25 (+9.3%) | Peak P&L 9.3% (Rs5840 -> Rs6386) | Low Rs89.15 at 13:23:42 (-0.8%) | Futures 25765.0
+60.0,2026-12-02,13:40:10,T1_MOVE,265.45,63748.8,Band moved -> Target 1 263.35 -> 265.45 (80% of band 63516.84)
+62.0,2026-12-02,13:40:24,SIGNAL,77.0,25723.0,"SELL SIGNAL INITIATED (TL) at 13:40:24 | Futures 25723.0 | NIFTY08DEC2625300PE entry Rs77.0 | SL 57.75 | T1 88.0 | T2 98.45 | Trendline support broken, then price crossed the breakout candle low 25722.0 | RSI 43.8 (prev 44.3) - needs RSI <= 50 and falling"
+62.0,2026-12-02,13:45:12,T1_MOVE,86.5,25724.1,Band moved -> Target 1 88.0 -> 86.5 (80% of band 25671.35)
+60.0,2026-12-02,13:45:13,T1_MOVE,263.35,63722.6,Band moved -> Target 1 265.45 -> 263.35 (80% of band 63541.84)
+62.0,2026-12-02,13:50:10,T1_MOVE,84.95,25739.0,Band moved -> Target 1 86.5 -> 84.95 (80% of band 25679.39)
+62.0,2026-12-02,13:55:12,T1_MOVE,84.4,25738.1,Band moved -> Target 1 84.95 -> 84.4 (80% of band 25683.8)
+60.0,2026-12-02,14:17:25,EXIT,234.45,63796.8,REVERSE SIGNAL at Rs234.45 | P&L -2.4% (Net Rs-236.0/lot after brokerage Rs60.0) | High Rs245.8 (+2.3%) | Peak P&L 2.3% (Rs7209 -> Rs7374) | Low Rs219.0 at 13:30:48 (-8.9%) | Futures 63796.8
+63.0,2026-12-02,14:17:27,SIGNAL,250.0,63796.8,"BUY SIGNAL INITIATED (TL) at 14:17:27 | Futures 63796.8 | BANKNIFTY26DEC66600CE entry Rs250.0 | SL 187.5 | T1 274.0 | T2 305.0 | Trendline resistance broken, then price crossed the breakout candle high 63795.0 | RSI 54.9 (prev 54.7) - needs RSI >= 50 and rising"
+63.0,2026-12-02,14:20:14,EXIT,252.65,63795.8,REVERSE SIGNAL at Rs252.65 | P&L 1.1% (Net Rs20.0/lot after brokerage Rs60.0) | High Rs252.65 (+1.1%) | Peak P&L 1.1% (Rs7500 -> Rs7580) | Low Rs248.5 at 14:18:06 (-0.6%) | Futures 63795.8
+64.0,2026-12-02,14:20:15,SIGNAL,236.0,63795.8,SELL SIGNAL INITIATED (HANGING MAN) at 14:20:15 | Futures 63795.8 | BANKNIFTY26DEC60500PE entry Rs236.0 | SL 177.0 | T1 258.65 | T2 287.9 | Hanging Man candle pattern
+64.0,2026-12-02,15:00:00,EXIT,221.0,63871.0,TIME EXIT 3 PM at Rs221.0 | P&L -6.4% (Net Rs-510.0/lot after brokerage Rs60.0) | High Rs237.7 (+0.7%) | Peak P&L 0.7% (Rs7080 -> Rs7131) | Low Rs202.65 at 14:41:19 (-14.1%) | Futures 63871.0
+62.0,2026-12-02,15:00:01,EXIT,76.65,25730.0,TIME EXIT 3 PM at Rs76.65 | P&L -0.5% (Net Rs-88.0/lot after brokerage Rs65.0) | High Rs81.4 (+5.7%) | Peak P&L 5.7% (Rs5005 -> Rs5291) | Low Rs59.35 at 14:36:57 (-22.9%) | Futures 25730.0
+65.0,2026-12-03,09:45:13,SIGNAL,250.1,84235.3,SELL SIGNAL INITIATED (REV) at 09:45:13 | Futures 84235.3 | SENSEX26D1082500PE entry Rs250.1 | SL 187.55 | T1 274.1 | T2 360.6 | Trend reversal pattern (band pierce + confirm candle) + OI + Volume 2.4x avg
+66.0,2026-12-03,09:47:11,SIGNAL,229.3,63817.0,"SELL SIGNAL INITIATED (TL) at 09:47:11 | Futures 63817.0 | BANKNIFTY26DEC60500PE entry Rs229.3 | SL 172.0 | T1 251.3 | T2 279.75 | Trendline support broken, then price crossed the breakout candle low 63850.0 | RSI 44.6 (prev 51.3) - needs RSI <= 50 and falling"
+65.0,2026-12-03,09:47:12,NEAR_T1,269.5,84210.6,NEAR TARGET 1 at Rs269.5 (planned T1 Rs274.1) -> Target 1 modified to Rs269.5 and recorded | SL moved to cost Rs250.1
+65.0,2026-12-03,09:48:02,T1,275.25,84200.0,"TARGET 1 HIT at Rs275.25 (+10.1%) -> trailing SL ON, SL Rs250.1"
+65.0,2026-12-03,10:42:02,T2,362.45,83910.8,TARGET 2 HIT at Rs362.45 (+44.9%)
+65.0,2026-12-03,10:42:02,EXIT,360.6,83910.8,TARGET 2 HIT at Rs360.6 | P&L 44.2% (Net Rs2170.0/lot after brokerage Rs40.0) | High Rs362.45 (+44.9%) | Peak P&L 44.9% (Rs5002 -> Rs7249) | Low Rs238.75 at 09:46:25 (-4.5%) | Futures 83910.8
+66.0,2026-12-03,10:47:32,NEAR_T1,248.9,63656.0,NEAR TARGET 1 at Rs248.9 (planned T1 Rs251.3) -> Target 1 modified to Rs248.9 and recorded | SL moved to cost Rs229.3
+66.0,2026-12-03,10:47:47,T1,251.35,63620.0,"TARGET 1 HIT at Rs251.35 (+9.6%) -> trailing SL ON, SL Rs229.3"
+66.0,2026-12-03,11:00:32,EXIT,248.9,63724.8,TARGET 1 HIT at Rs248.9 | P&L 8.5% (Net Rs528.0/lot after brokerage Rs60.0) | High Rs251.35 (+9.6%) | Peak P&L 9.6% (Rs6879 -> Rs7540) | Low Rs209.05 at 10:28:42 (-8.8%) | Futures 63724.8
+67.0,2026-12-03,11:40:13,SIGNAL,210.5,84011.5,SELL SIGNAL INITIATED (HANGING MAN) at 11:40:13 | Futures 84011.5 | SENSEX26D1082000PE entry Rs210.5 | SL 157.9 | T1 238.85 | T2 266.95 | Hanging Man candle pattern
+68.0,2026-12-03,11:40:15,SIGNAL,249.5,63586.0,"SELL SIGNAL INITIATED (MAIN) at 11:40:15 | Futures 63586.0 | BANKNIFTY26DEC60500PE entry Rs249.5 | SL 187.1 | T1 273.45 | T2 304.4 | Mid band falling, close below + 9EMA falling + Bias Bearish + Volume 3.1x avg"
+67.0,2026-12-03,11:45:10,T1_MOVE,239.1,84000.0,Band moved -> Target 1 238.85 -> 239.1 (80% of band 83832.62)
+69.0,2026-12-03,11:50:13,SIGNAL,85.6,25720.0,"SELL SIGNAL INITIATED (MAIN) at 11:50:13 | Futures 25720.0 | NIFTY08DEC2625400PE entry Rs85.6 | SL 64.2 | T1 93.8 | T2 104.45 | Mid band falling, close below + 9EMA falling + Bias Bearish + Volume 1.6x avg"
+67.0,2026-12-03,11:50:15,T1_MOVE,239.3,83915.25,Band moved -> Target 1 239.1 -> 239.3 (80% of band 83831.48)
+67.0,2026-12-03,11:52:14,NEAR_T1,234.0,83875.25,NEAR TARGET 1 at Rs234.0 (planned T1 Rs239.3) -> Target 1 modified to Rs234.0 and recorded | SL moved to cost Rs210.5
+68.0,2026-12-03,11:55:10,T1_MOVE,274.35,63450.6,Band moved -> Target 1 273.45 -> 274.35 (80% of band 63386.21)
+69.0,2026-12-03,11:56:22,NEAR_T1,93.05,25701.1,NEAR TARGET 1 at Rs93.05 (planned T1 Rs93.8) -> Target 1 modified to Rs93.05 and recorded | SL moved to cost Rs85.6
+69.0,2026-12-03,11:56:27,T1,94.2,25697.8,"TARGET 1 HIT at Rs94.2 (+10.0%) -> trailing SL ON, SL Rs85.6"
+68.0,2026-12-03,11:56:28,NEAR_T1,270.35,63422.8,NEAR TARGET 1 at Rs270.35 (planned T1 Rs274.35) -> Target 1 modified to Rs270.35 and recorded | SL moved to cost Rs249.5
+67.0,2026-12-03,11:56:30,T1,243.3,83847.1,"TARGET 1 HIT at Rs243.3 (+15.6%) -> trailing SL ON, SL Rs210.5"
+68.0,2026-12-03,12:07:02,T1,281.55,63350.4,"TARGET 1 HIT at Rs281.55 (+12.8%) -> trailing SL ON, SL Rs249.5"
+67.0,2026-12-03,12:35:42,T2,268.55,83750.0,TARGET 2 HIT at Rs268.55 (+27.6%)
+67.0,2026-12-03,12:35:42,EXIT,266.95,83750.0,TARGET 2 HIT at Rs266.95 | P&L 26.8% (Net Rs1089.0/lot after brokerage Rs40.0) | High Rs268.55 (+27.6%) | Peak P&L 27.6% (Rs4210 -> Rs5371) | Low Rs196.0 at 11:42:32 (-6.9%) | Futures 83750.0
+69.0,2026-12-03,12:35:42,T2,106.9,25671.0,TARGET 2 HIT at Rs106.9 (+24.9%)
+69.0,2026-12-03,12:35:42,EXIT,104.45,25671.0,TARGET 2 HIT at Rs104.45 | P&L 22.0% (Net Rs1160.0/lot after brokerage Rs65.0) | High Rs106.9 (+24.9%) | Peak P&L 24.9% (Rs5564 -> Rs6948) | Low Rs84.55 at 11:50:21 (-1.2%) | Futures 25671.0
+70.0,2026-12-03,12:48:40,SIGNAL,271.5,83659.0,"SELL SIGNAL INITIATED (MAIN) at 12:48:40 | Futures 83659.0 | SENSEX26D1082000PE entry Rs271.5 | SL 203.6 | T1 297.55 | T2 337.3 | Mid band falling, close below + 9EMA falling + Bias Bearish + Volume 2.8x avg"
+70.0,2026-12-03,12:52:45,T1,302.0,83669.3,"TARGET 1 HIT at Rs302.0 (+11.2%) -> trailing SL ON, SL Rs271.5"
+70.0,2026-12-03,13:01:17,EXIT,297.55,83786.4,TARGET 1 HIT at Rs297.55 | P&L 9.6% (Net Rs481.0/lot after brokerage Rs40.0) | High Rs302.0 (+11.2%) | Peak P&L 11.2% (Rs5430 -> Rs6040) | Low Rs266.9 at 13:01:17 (-1.7%) | Futures 83786.4
+68.0,2026-12-03,13:35:11,EXIT,270.35,63611.8,TARGET 1 HIT at Rs270.35 | P&L 8.4% (Net Rs566.0/lot after brokerage Rs60.0) | High Rs299.55 (+20.1%) | Peak P&L 20.1% (Rs7485 -> Rs8986) | Low Rs236.8 at 13:35:11 (-5.1%) | Futures 63611.8
+71.0,2026-12-03,14:17:52,SIGNAL,86.0,25775.8,"BUY SIGNAL INITIATED (MAIN) at 14:17:52 | Futures 25775.8 | NIFTY08DEC2625900CE entry Rs86.0 | SL 64.5 | T1 94.25 | T2 108.55 | Mid band rising, close above + 9EMA rising + Bias Bullish + Volume 2.5x avg"
+72.0,2026-12-04,10:05:14,SIGNAL,201.5,83534.75,"SELL SIGNAL INITIATED (MAIN) at 10:05:14 | Futures 83534.75 | SENSEX26D1081500PE entry Rs201.5 | SL 151.1 | T1 221.35 | T2 251.1 | Mid band falling, close below + Lower band falling, close below + 9EMA falling + Bias Bearish + Volume 2.6x avg"
+73.0,2026-12-04,10:05:15,SIGNAL,89.2,25615.0,"SELL SIGNAL INITIATED (MAIN) at 10:05:15 | Futures 25615.0 | NIFTY08DEC2625300PE entry Rs89.2 | SL 66.9 | T1 101.75 | T2 120.55 | Mid band falling, close below + Lower band falling, close below + 9EMA falling + Bias Bearish + Volume 6.9x avg"
+72.0,2026-12-04,10:05:23,NEAR_T1,219.6,83500.0,NEAR TARGET 1 at Rs219.6 (planned T1 Rs221.35) -> Target 1 modified to Rs219.6 and recorded | SL moved to cost Rs201.5
+72.0,2026-12-04,10:05:25,T1,221.75,83500.0,"TARGET 1 HIT at Rs221.75 (+10.0%) -> trailing SL ON, SL Rs201.5"
+74.0,2026-12-04,10:05:26,SIGNAL,235.35,62990.6,"SELL SIGNAL INITIATED (TL) at 10:05:26 | Futures 62990.6 | BANKNIFTY26DEC59500PE entry Rs235.35 | SL 176.5 | T1 257.95 | T2 287.15 | Trendline support broken, then price crossed the breakout candle low 62992.6 | RSI 28.9 (prev 30.4) - needs RSI <= 50 and falling"
+72.0,2026-12-04,10:06:04,EXIT,219.6,83516.65,TARGET 1 HIT at Rs219.6 | P&L 9.0% (Net Rs322.0/lot after brokerage Rs40.0) | High Rs227.4 (+12.9%) | Peak P&L 12.9% (Rs4030 -> Rs4548) | Low Rs201.1 at 10:06:04 (-0.2%) | Futures 83516.65
+73.0,2026-12-04,10:06:36,EXIT,66.05,25685.0,STOP LOSS HIT at Rs66.05 | P&L -26.0% (Net Rs-1570.0/lot after brokerage Rs65.0) | High Rs97.5 (+9.3%) | Peak P&L 9.3% (Rs5798 -> Rs6338) | Low Rs66.05 at 10:06:36 (-26.0%) | Futures 25685.0
+74.0,2026-12-04,10:07:15,EXIT,173.95,63289.2,STOP LOSS HIT at Rs173.95 | P&L -26.1% (Net Rs-1902.0/lot after brokerage Rs60.0) | High Rs244.15 (+3.7%) | Peak P&L 3.7% (Rs7060 -> Rs7324) | Low Rs173.95 at 10:07:15 (-26.1%) | Futures 63289.2
+73.0,2026-12-04,10:09:32,SIGNAL,96.6,25636.9,"SELL SIGNAL INITIATED (MAIN) at 10:09:32 | Futures 25636.9 | NIFTY08DEC2625500PE entry Rs96.6 | SL 72.45 | T1 110.7 | T2 131.8 | Mid band falling, close below + Lower band falling, close below + 9EMA falling + Bias Bearish + Volume 6.9x avg"
+73.0,2026-12-04,10:10:16,T1_MOVE,105.85,25789.6,Band moved -> Target 1 110.7 -> 105.85 (80% of band 25683.27)
+74.0,2026-12-04,10:10:18,SIGNAL,272.55,84219.45,"BUY SIGNAL INITIATED (TL) at 10:10:18 | Futures 84219.45 | SENSEX26D1085000CE entry Rs272.55 | SL 204.4 | T1 298.7 | T2 349.05 | Trendline resistance broken, then price crossed the breakout candle high 84150.0 | RSI 57.8 (prev 55.8) - needs RSI >= 50 and rising"
+73.0,2026-12-04,10:11:52,NEAR_T1,104.2,25758.5,NEAR TARGET 1 at Rs104.2 (planned T1 Rs105.85) -> Target 1 modified to Rs104.2 and recorded | SL moved to cost Rs96.6
+73.0,2026-12-04,10:12:06,T1,108.75,25740.3,"TARGET 1 HIT at Rs108.75 (+12.6%) -> trailing SL ON, SL Rs96.6"
+73.0,2026-12-04,10:12:39,EXIT,104.2,25755.2,TARGET 1 HIT at Rs104.2 | P&L 7.9% (Net Rs429.0/lot after brokerage Rs65.0) | High Rs108.75 (+12.6%) | Peak P&L 12.6% (Rs6279 -> Rs7069) | Low Rs87.0 at 10:10:00 (-9.9%) | Futures 25755.2
+74.0,2026-12-04,10:15:11,T1_MOVE,300.5,84167.5,Band moved -> Target 1 298.7 -> 300.5 (80% of band 84354.88)
+74.0,2026-12-04,10:19:57,T1,302.0,84267.0,"TARGET 1 HIT at Rs302.0 (+10.8%) -> trailing SL ON, SL Rs272.55"
+75.0,2026-12-04,10:20:12,SIGNAL,96.6,25835.0,"BUY SIGNAL INITIATED (MAIN) at 10:20:12 | Futures 25835.0 | NIFTY08DEC2625900CE entry Rs96.6 | SL 72.45 | T1 112.6 | T2 147.25 | Mid band rising, close above + 9EMA rising + Bias Bullish + Volume 3.6x avg"
+76.0,2026-12-04,10:20:16,SIGNAL,233.0,64110.4,"BUY SIGNAL INITIATED (MAIN) at 10:20:16 | Futures 64110.4 | BANKNIFTY26DEC67000CE entry Rs233.0 | SL 174.75 | T1 267.8 | T2 319.95 | Mid band rising, close above + Upper band rising, close above + 9EMA rising + Bias Bullish + Volume 8.8x avg"
+76.0,2026-12-04,10:25:14,T1_MOVE,255.35,64055.0,Band moved -> Target 1 267.8 -> 255.35 (80% of band 64310.36)
+75.0,2026-12-04,10:25:17,T1_MOVE,105.85,25800.0,Band moved -> Target 1 112.6 -> 105.85 (80% of band 25843.61)
+75.0,2026-12-04,10:25:18,T1,83.7,25800.0,"TARGET 1 HIT at Rs83.7 (+-13.4%) -> trailing SL ON, SL Rs96.6"
+75.0,2026-12-04,10:25:18,EXIT,105.85,25800.0,TARGET 1 HIT at Rs105.85 | P&L 9.6% (Net Rs536.0/lot after brokerage Rs65.0) | High Rs105.9 (+9.6%) | Peak P&L 9.6% (Rs6279 -> Rs6884) | Low Rs83.7 at 10:25:18 (-13.4%) | Futures 25800.0
+74.0,2026-12-04,10:25:36,EXIT,300.5,84200.0,TARGET 1 HIT at Rs300.5 | P&L 10.3% (Net Rs519.0/lot after brokerage Rs40.0) | High Rs334.8 (+22.8%) | Peak P&L 22.8% (Rs5451 -> Rs6696) | Low Rs223.1 at 10:12:25 (-18.1%) | Futures 84200.0
+76.0,2026-12-04,10:30:11,T1_MOVE,266.95,64044.8,Band moved -> Target 1 255.35 -> 266.95 (80% of band 64400.66)
+76.0,2026-12-04,10:35:15,T1_MOVE,279.15,64090.0,Band moved -> Target 1 266.95 -> 279.15 (80% of band 64491.53)
+77.0,2026-12-04,10:40:11,SIGNAL,242.1,84401.1,"BUY SIGNAL INITIATED (MAIN) at 10:40:11 | Futures 84401.1 | SENSEX26D1085300CE entry Rs242.1 | SL 181.55 | T1 278.85 | T2 336.65 | Mid band rising, close above + 9EMA rising + Bias Bullish + Volume 6.9x avg"
+76.0,2026-12-04,10:40:13,T1_MOVE,301.05,64288.4,Band moved -> Target 1 279.15 -> 301.05 (80% of band 64654.53)
+76.0,2026-12-04,10:45:12,T1_MOVE,318.95,64384.8,Band moved -> Target 1 301.05 -> 318.95 (80% of band 64809.28)
+77.0,2026-12-04,10:45:15,T1_MOVE,294.35,84477.95,Band moved -> Target 1 278.85 -> 294.35 (80% of band 84667.8)
+77.0,2026-12-04,10:48:19,NEAR_T1,284.0,84550.0,NEAR TARGET 1 at Rs284.0 (planned T1 Rs294.35) -> Target 1 modified to Rs284.0 and recorded | SL moved to cost Rs242.1
+76.0,2026-12-04,10:48:22,NEAR_T1,313.15,64571.4,NEAR TARGET 1 at Rs313.15 (planned T1 Rs318.95) -> Target 1 modified to Rs313.15 and recorded | SL moved to cost Rs233.0
+76.0,2026-12-04,10:48:24,T1,319.0,64630.6,"TARGET 1 HIT at Rs319.0 (+36.9%) -> trailing SL ON, SL Rs255.2"
+77.0,2026-12-04,10:55:11,T1,276.7,84441.4,"TARGET 1 HIT at Rs276.7 (+14.3%) -> trailing SL ON, SL Rs242.1"
+78.0,2026-12-04,11:10:14,SIGNAL,75.9,25901.2,"BUY SIGNAL INITIATED (MAIN) at 11:10:14 | Futures 25901.2 | NIFTY08DEC2626000CE entry Rs75.9 | SL 56.9 | T1 87.55 | T2 112.4 | Mid band rising, close above + 9EMA rising + Bias Bullish + Volume 1.9x avg"
+78.0,2026-12-04,11:15:13,T1_MOVE,90.4,25898.0,Band moved -> Target 1 87.55 -> 90.4 (80% of band 25957.97)
+78.0,2026-12-04,11:20:12,T1_MOVE,92.15,25900.0,Band moved -> Target 1 90.4 -> 92.15 (80% of band 25965.1)
+78.0,2026-12-04,11:25:09,T1_MOVE,93.3,25891.1,Band moved -> Target 1 92.15 -> 93.3 (80% of band 25969.68)
+78.0,2026-12-04,11:30:22,T1_MOVE,94.35,25890.0,Band moved -> Target 1 93.3 -> 94.35 (80% of band 25973.89)
+78.0,2026-12-04,11:35:10,T1_MOVE,95.7,25896.2,Band moved -> Target 1 94.35 -> 95.7 (80% of band 25979.25)
+78.0,2026-12-04,11:40:14,T1_MOVE,95.55,25864.9,Band moved -> Target 1 95.7 -> 95.55 (80% of band 25978.68)
+77.0,2026-12-04,11:44:39,EXIT,284.0,84412.0,TARGET 1 HIT at Rs284.0 | P&L 17.3% (Net Rs798.0/lot after brokerage Rs40.0) | High Rs298.15 (+23.2%) | Peak P&L 23.2% (Rs4842 -> Rs5963) | Low Rs236.05 at 10:40:17 (-2.5%) | Futures 84412.0
+78.0,2026-12-04,11:45:12,T1_MOVE,86.95,25851.0,Band moved -> Target 1 95.55 -> 86.95 (80% of band 25944.31)
+76.0,2026-12-04,11:49:49,EXIT,313.15,64281.2,TARGET 1 HIT at Rs313.15 | P&L 34.4% (Net Rs2344.0/lot after brokerage Rs60.0) | High Rs319.0 (+36.9%) | Peak P&L 36.9% (Rs6990 -> Rs9570) | Low Rs186.05 at 10:26:22 (-20.2%) | Futures 64281.2
+78.0,2026-12-04,11:50:10,T1_MOVE,83.2,25827.2,Band moved -> Target 1 86.95 -> 83.2 (80% of band 25860.63)
+78.0,2026-12-04,11:53:57,EXIT,56.35,25821.0,STOP LOSS HIT at Rs56.35 | P&L -25.8% (Net Rs-1336.0/lot after brokerage Rs65.0) | High Rs82.8 (+9.1%) | Peak P&L 9.1% (Rs4934 -> Rs5382) | Low Rs56.35 at 11:53:57 (-25.8%) | Futures 25821.0
+79.0,2026-12-04,13:10:55,SIGNAL,206.5,64447.6,"BUY SIGNAL INITIATED (TL) at 13:10:55 | Futures 64447.6 | BANKNIFTY26DEC67500CE entry Rs206.5 | SL 154.9 | T1 226.3 | T2 251.95 | Trendline resistance broken, then price crossed the breakout candle high 64447.6 | RSI 60.4 (prev 60.2) - needs RSI >= 50 and rising"
+79.0,2026-12-04,13:15:12,T1_MOVE,230.85,64548.2,Band moved -> Target 1 226.3 -> 230.85 (80% of band 64653.96)
+79.0,2026-12-04,13:20:15,T1_MOVE,226.3,64511.0,Band moved -> Target 1 230.85 -> 226.3 (80% of band 64578.46)
+79.0,2026-12-04,13:25:12,EXIT,204.6,64488.6,REVERSE SIGNAL at Rs204.6 | P&L -0.9% (Net Rs-117.0/lot after brokerage Rs60.0) | High Rs219.65 (+6.4%) | Peak P&L 6.4% (Rs6195 -> Rs6590) | Low Rs197.6 at 13:23:15 (-4.3%) | Futures 64488.6
+80.0,2026-12-04,13:25:14,SIGNAL,214.0,64488.6,SELL SIGNAL INITIATED (REV) at 13:25:14 | Futures 64488.6 | BANKNIFTY26DEC61000PE entry Rs214.0 | SL 160.5 | T1 234.55 | T2 261.1 | Trend reversal pattern (band pierce + confirm candle) + OI + Volume 3.2x avg
+80.0,2026-12-04,13:40:13,T1_MOVE,244.65,64420.0,Band moved -> Target 1 234.55 -> 244.65 (80% of band 64196.52)
+80.0,2026-12-04,13:45:10,T1_MOVE,234.55,64469.0,Band moved -> Target 1 244.65 -> 234.55 (80% of band 64374.54)
+80.0,2026-12-04,13:45:10,EXIT,214.95,64469.0,REVERSE SIGNAL at Rs214.95 | P&L 0.4% (Net Rs-32.0/lot after brokerage Rs60.0) | High Rs220.0 (+2.8%) | Peak P&L 2.8% (Rs6420 -> Rs6600) | Low Rs208.0 at 13:40:59 (-2.8%) | Futures 64469.0
+81.0,2026-12-04,13:45:12,SIGNAL,240.75,64469.0,"BUY SIGNAL INITIATED (MAIN) at 13:45:12 | Futures 64469.0 | BANKNIFTY26DEC67200CE entry Rs240.75 | SL 180.55 | T1 263.85 | T2 293.7 | Mid band rising, close above + 9EMA rising + Bias Bullish + Volume 2.6x avg"
+82.0,2026-12-04,13:45:15,SIGNAL,90.15,25875.0,"BUY SIGNAL INITIATED (MAIN) at 13:45:15 | Futures 25875.0 | NIFTY08DEC2625900CE entry Rs90.15 | SL 67.6 | T1 99.3 | T2 113.05 | Mid band rising, close above + Upper band rising, close above + 9EMA rising + Bias Bullish + Volume 1.5x avg"
+82.0,2026-12-04,13:50:13,T1_MOVE,98.8,25864.9,Band moved -> Target 1 99.3 -> 98.8 (80% of band 25893.73)
+82.0,2026-12-04,14:00:15,T1_MOVE,100.4,25880.9,Band moved -> Target 1 98.8 -> 100.4 (80% of band 25911.17)
+82.0,2026-12-04,14:05:13,T1_MOVE,102.05,25879.1,Band moved -> Target 1 100.4 -> 102.05 (80% of band 25917.05)
+82.0,2026-12-04,14:10:11,T1_MOVE,98.8,25870.2,Band moved -> Target 1 102.05 -> 98.8 (80% of band 25896.38)
+81.0,2026-12-04,14:55:13,T1_MOVE,270.15,64578.0,Band moved -> Target 1 263.85 -> 270.15 (80% of band 64681.76)
+81.0,2026-12-04,15:00:00,EXIT,241.85,64541.0,TIME EXIT 3 PM at Rs241.85 | P&L 0.5% (Net Rs-27.0/lot after brokerage Rs60.0) | High Rs251.95 (+4.7%) | Peak P&L 4.7% (Rs7222 -> Rs7558) | Low Rs206.45 at 14:28:46 (-14.2%) | Futures 64541.0
+82.0,2026-12-04,15:00:00,EXIT,82.65,25866.8,TIME EXIT 3 PM at Rs82.65 | P&L -8.3% (Net Rs-553.0/lot after brokerage Rs65.0) | High Rs95.4 (+5.8%) | Peak P&L 5.8% (Rs5860 -> Rs6201) | Low Rs69.55 at 14:28:43 (-22.9%) | Futures 25866.8
+83.0,2026-12-07,11:20:13,SIGNAL,81.15,25924.5,"BUY SIGNAL INITIATED (MAIN) at 11:20:13 | Futures 25924.5 | NIFTY08DEC2625850CE entry Rs81.15 | SL 60.85 | T1 91.25 | T2 106.3 | Mid band rising, close above + 9EMA rising + Bias Bullish + Volume 1.9x avg"
+83.0,2026-12-07,11:25:11,T1_MOVE,88.95,25907.0,Band moved -> Target 1 91.25 -> 88.95 (80% of band 25918.13)
+83.0,2026-12-07,11:49:18,EXIT,60.65,25887.4,STOP LOSS HIT at Rs60.65 | P&L -25.3% (Net Rs-1398.0/lot after brokerage Rs65.0) | High Rs83.95 (+3.5%) | Peak P&L 3.5% (Rs5275 -> Rs5457) | Low Rs60.65 at 11:49:18 (-25.3%) | Futures 25887.4
+84.0,2026-12-07,12:20:18,SIGNAL,228.0,64064.0,"SELL SIGNAL INITIATED (MAIN) at 12:20:18 | Futures 64064.0 | BANKNIFTY26DEC61000PE entry Rs228.0 | SL 171.0 | T1 249.9 | T2 278.15 | Mid band falling, close below + Lower band falling, close below + 9EMA falling + Bias Bearish + Volume 1.7x avg"
+85.0,2026-12-07,12:30:23,SIGNAL,291.85,84357.0,BUY SIGNAL INITIATED (REV) at 12:30:23 | Futures 84357.0 | SENSEX26D1084500CE entry Rs291.85 | SL 218.9 | T1 319.85 | T2 362.05 | Trend reversal pattern (band pierce + confirm candle) + OI + Volume 1.9x avg
+85.0,2026-12-07,12:32:07,NEAR_T1,316.5,84357.0,NEAR TARGET 1 at Rs316.5 (planned T1 Rs319.85) -> Target 1 modified to Rs316.5 and recorded | SL moved to cost Rs291.85
+85.0,2026-12-07,12:32:36,T1,319.9,84357.0,"TARGET 1 HIT at Rs319.9 (+9.6%) -> trailing SL ON, SL Rs291.85"
+86.0,2026-12-07,12:35:12,SIGNAL,81.25,25883.2,BUY SIGNAL INITIATED (REV) at 12:35:12 | Futures 25883.2 | NIFTY08DEC2625800CE entry Rs81.25 | SL 60.95 | T1 95.35 | T2 110.25 | Trend reversal pattern (band pierce + confirm candle) + OI + Volume 3.4x avg
+86.0,2026-12-07,12:40:18,T1_MOVE,95.85,25875.7,Band moved -> Target 1 95.35 -> 95.85 (80% of band 25923.33)
+86.0,2026-12-07,12:45:10,T1_MOVE,95.5,25889.0,Band moved -> Target 1 95.85 -> 95.5 (80% of band 25922.43)
+86.0,2026-12-07,12:50:19,T1_MOVE,94.8,25880.0,Band moved -> Target 1 95.5 -> 94.8 (80% of band 25920.44)
+86.0,2026-12-07,12:55:16,T1_MOVE,94.1,25884.8,Band moved -> Target 1 94.8 -> 94.1 (80% of band 25918.49)
+86.0,2026-12-07,13:00:36,T1_MOVE,92.15,25887.7,Band moved -> Target 1 94.1 -> 92.15 (80% of band 25913.21)
+86.0,2026-12-07,13:05:21,T1_MOVE,91.7,25882.0,Band moved -> Target 1 92.15 -> 91.7 (80% of band 25911.85)
+86.0,2026-12-07,13:10:17,T1_MOVE,91.4,25889.0,Band moved -> Target 1 91.7 -> 91.4 (80% of band 25911.12)
+86.0,2026-12-07,13:25:16,T1_MOVE,91.8,25888.2,Band moved -> Target 1 91.4 -> 91.8 (80% of band 25912.19)
+86.0,2026-12-07,13:35:12,T1_MOVE,92.5,25895.0,Band moved -> Target 1 91.8 -> 92.5 (80% of band 25914.14)
+86.0,2026-12-07,13:40:11,T1_MOVE,92.7,25880.1,Band moved -> Target 1 92.5 -> 92.7 (80% of band 25914.64)
+86.0,2026-12-07,13:45:24,T1_MOVE,92.95,25885.9,Band moved -> Target 1 92.7 -> 92.95 (80% of band 25915.35)
+86.0,2026-12-07,14:00:14,T1_MOVE,89.05,25870.0,Band moved -> Target 1 92.95 -> 89.05 (80% of band 25882.99)
+85.0,2026-12-07,14:01:51,EXIT,316.5,84390.0,TARGET 1 HIT at Rs316.5 | P&L 8.4% (Net Rs453.0/lot after brokerage Rs40.0) | High Rs350.0 (+19.9%) | Peak P&L 19.9% (Rs5837 -> Rs7000) | Low Rs288.4 at 12:30:30 (-1.2%) | Futures 84390.0
+86.0,2026-12-07,14:48:40,T1,97.35,25920.0,"TARGET 1 HIT at Rs97.35 (+19.8%) -> trailing SL ON, SL Rs81.25"
+86.0,2026-12-07,14:50:02,T2,112.55,25937.3,TARGET 2 HIT at Rs112.55 (+38.5%)
+86.0,2026-12-07,14:50:02,EXIT,110.25,25937.3,TARGET 2 HIT at Rs110.25 | P&L 35.7% (Net Rs1820.0/lot after brokerage Rs65.0) | High Rs112.55 (+38.5%) | Peak P&L 38.5% (Rs5281 -> Rs7316) | Low Rs63.3 at 14:02:42 (-22.1%) | Futures 25937.3
+84.0,2026-12-07,15:00:01,EXIT,181.85,64411.0,TIME EXIT 3 PM at Rs181.85 | P&L -20.2% (Net Rs-1445.0/lot after brokerage Rs60.0) | High Rs228.8 (+0.4%) | Peak P&L 0.4% (Rs6840 -> Rs6864) | Low Rs180.25 at 14:58:12 (-20.9%) | Futures 64411.0
+87,2026-12-09,09:45:14,SIGNAL,211.9,64795.0,"BUY SIGNAL INITIATED (MAIN) at 09:45:14 | Futures 64795.0 | BANKNIFTY26DEC67300CE entry Rs211.9 | SL 158.9 | T1 232.25 | T2 258.5 | Mid band rising, close above + Upper band rising, close above + 9EMA rising + Bias Bullish + Volume 2.5x avg"
+88,2026-12-09,09:46:16,SIGNAL,75.85,26174.0,"BUY SIGNAL INITIATED (TL) at 09:46:16 | Futures 26174.0 | NIFTY15DEC2626400CE entry Rs75.85 | SL 56.9 | T1 83.15 | T2 92.55 | Trendline resistance broken, then price crossed the breakout candle high 26171.8 | RSI 57.9 (prev 56.8) - needs RSI >= 50 and rising"
+88,2026-12-09,10:04:08,EXIT,56.1,26090.1,STOP LOSS HIT at Rs56.1 | P&L -26.0% (Net Rs-1349.0/lot after brokerage Rs65.0) | High Rs77.05 (+1.6%) | Peak P&L 1.6% (Rs4930 -> Rs5008) | Low Rs56.1 at 10:04:08 (-26.0%) | Futures 26090.1
+89,2026-12-09,10:35:11,SIGNAL,89.2,26050.0,"SELL SIGNAL INITIATED (MAIN) at 10:35:11 | Futures 26050.0 | NIFTY15DEC2625700PE entry Rs89.2 | SL 66.9 | T1 98.45 | T2 109.7 | Mid band falling, close below + 9EMA falling + Bias Bearish + Volume 1.6x avg"
+87,2026-12-09,10:37:10,EXIT,157.6,64390.0,STOP LOSS HIT at Rs157.6 | P&L -25.6% (Net Rs-1689.0/lot after brokerage Rs60.0) | High Rs214.05 (+1.0%) | Peak P&L 1.0% (Rs6357 -> Rs6422) | Low Rs157.6 at 10:37:10 (-25.6%) | Futures 64390.0
+89,2026-12-09,10:40:16,T1_MOVE,100.65,26067.9,Band moved -> Target 1 98.45 -> 100.65 (80% of band 26002.12)
+89,2026-12-09,10:45:23,T1_MOVE,103.2,26042.0,Band moved -> Target 1 100.65 -> 103.2 (80% of band 25991.08)
+89,2026-12-09,10:46:41,NEAR_T1,100.45,26025.0,NEAR TARGET 1 at Rs100.45 (planned T1 Rs103.2) -> Target 1 modified to Rs100.45 and recorded | SL moved to cost Rs89.2
+89,2026-12-09,10:55:15,T1,94.0,26035.0,"TARGET 1 HIT at Rs94.0 (+5.4%) -> trailing SL ON, SL Rs89.2"
+89,2026-12-09,11:12:08,EXIT,100.45,26059.0,TARGET 1 HIT at Rs100.45 | P&L 12.6% (Net Rs666.0/lot after brokerage Rs65.0) | High Rs102.4 (+14.8%) | Peak P&L 14.8% (Rs5798 -> Rs6656) | Low Rs85.0 at 10:35:48 (-4.7%) | Futures 26059.0
+90,2026-12-09,13:20:12,SIGNAL,277.2,84927.0,"SELL SIGNAL INITIATED (MAIN) at 13:20:12 | Futures 84927.0 | SENSEX26D1084300PE entry Rs277.2 | SL 207.9 | T1 303.8 | T2 338.2 | Mid band falling, close below + 9EMA falling + Bias Bearish + Volume 6.3x avg"
+90,2026-12-09,13:20:56,NEAR_T1,300.1,84943.7,NEAR TARGET 1 at Rs300.1 (planned T1 Rs303.8) -> Target 1 modified to Rs300.1 and recorded | SL moved to cost Rs277.2
+90,2026-12-09,13:21:33,T1,304.85,84943.7,"TARGET 1 HIT at Rs304.85 (+10.0%) -> trailing SL ON, SL Rs277.2"
+90,2026-12-09,13:23:55,EXIT,300.1,84900.0,TARGET 1 HIT at Rs300.1 | P&L 8.3% (Net Rs418.0/lot after brokerage Rs40.0) | High Rs310.95 (+12.2%) | Peak P&L 12.2% (Rs5544 -> Rs6219) | Low Rs271.1 at 13:20:26 (-2.2%) | Futures 84900.0
+91,2026-12-09,13:30:12,SIGNAL,93.9,26018.8,"SELL SIGNAL INITIATED (MAIN) at 13:30:12 | Futures 26018.8 | NIFTY15DEC2625700PE entry Rs93.9 | SL 70.45 | T1 102.9 | T2 114.55 | Mid band falling, close below + Lower band falling, close below + 9EMA falling + Bias Bearish + Volume 2.4x avg"
+91,2026-12-09,13:35:11,T1_MOVE,103.4,26010.0,Band moved -> Target 1 102.9 -> 103.4 (80% of band 25988.15)
+92,2026-12-09,13:35:28,SIGNAL,217.1,64380.0,"SELL SIGNAL INITIATED (MAIN) at 13:35:28 | Futures 64380.0 | BANKNIFTY26DEC61500PE entry Rs217.1 | SL 162.8 | T1 237.95 | T2 264.85 | Mid band falling, close below + Lower band falling, close below + 9EMA falling + Bias Bearish + Volume 1.6x avg"
+91,2026-12-09,13:40:20,T1_MOVE,106.45,26007.9,Band moved -> Target 1 103.4 -> 106.45 (80% of band 25975.95)
+91,2026-12-09,13:45:16,T1_MOVE,102.9,26012.5,Band moved -> Target 1 106.45 -> 102.9 (80% of band 25999.42)
+91,2026-12-09,13:45:20,NEAR_T1,101.65,26008.6,NEAR TARGET 1 at Rs101.65 (planned T1 Rs102.9) -> Target 1 modified to Rs101.65 and recorded | SL moved to cost Rs93.9
+91,2026-12-09,13:47:01,T1,103.35,26003.8,"TARGET 1 HIT at Rs103.35 (+10.1%) -> trailing SL ON, SL Rs93.9"
+91,2026-12-09,13:49:44,EXIT,101.65,26020.0,TARGET 1 HIT at Rs101.65 | P&L 8.3% (Net Rs439.0/lot after brokerage Rs65.0) | High Rs103.7 (+10.4%) | Peak P&L 10.4% (Rs6104 -> Rs6740) | Low Rs92.0 at 13:31:19 (-2.0%) | Futures 26020.0
+93,2026-12-09,13:50:16,SIGNAL,295.7,84899.15,"SELL SIGNAL INITIATED (MAIN) at 13:50:16 | Futures 84899.15 | SENSEX26D1084300PE entry Rs295.7 | SL 221.75 | T1 324.1 | T2 375.5 | Mid band falling, close below + 9EMA falling + Bias Bearish + Volume 5.5x avg"
+93,2026-12-09,13:52:45,NEAR_T1,318.8,84829.3,NEAR TARGET 1 at Rs318.8 (planned T1 Rs324.1) -> Target 1 modified to Rs318.8 and recorded | SL moved to cost Rs295.7
+93,2026-12-09,13:52:53,T1,324.15,84829.3,"TARGET 1 HIT at Rs324.15 (+9.6%) -> trailing SL ON, SL Rs295.7"
+93,2026-12-09,14:02:09,EXIT,318.8,84828.8,TARGET 1 HIT at Rs318.8 | P&L 7.8% (Net Rs422.0/lot after brokerage Rs40.0) | High Rs351.1 (+18.7%) | Peak P&L 18.7% (Rs5914 -> Rs7022) | Low Rs290.7 at 14:02:09 (-1.7%) | Futures 84828.8
+94,2026-12-09,14:25:14,SIGNAL,256.4,84900.0,"SELL SIGNAL INITIATED (MAIN) at 14:25:14 | Futures 84900.0 | SENSEX26D1084300PE entry Rs256.4 | SL 192.3 | T1 305.75 | T2 343.75 | Mid band falling, close below + 9EMA falling + Bias Bearish + Volume 2.1x avg"
+94,2026-12-09,14:30:12,T1_MOVE,281.0,85000.0,Band moved -> Target 1 305.75 -> 281.0 (80% of band 84909.15)
+94,2026-12-09,14:39:00,EXIT,183.0,85080.0,STOP LOSS HIT at Rs183.0 | P&L -28.6% (Net Rs-1508.0/lot after brokerage Rs40.0) | High Rs262.45 (+2.4%) | Peak P&L 2.4% (Rs5128 -> Rs5249) | Low Rs183.0 at 14:39:00 (-28.6%) | Futures 85080.0
+92,2026-12-09,15:00:01,EXIT,186.35,64565.0,TIME EXIT 3 PM at Rs186.35 | P&L -14.2% (Net Rs-982.0/lot after brokerage Rs60.0) | High Rs222.5 (+2.5%) | Peak P&L 2.5% (Rs6513 -> Rs6675) | Low Rs176.8 at 14:40:16 (-18.6%) | Futures 64565.0

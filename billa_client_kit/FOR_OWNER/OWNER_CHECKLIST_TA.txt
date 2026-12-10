@@ -1,0 +1,46 @@
+﻿OWNER CHECKLIST - BILLA AUTO-TRADE (புதிய கிளையன்ட் சேர்க்க + தினசரி வேலை)
+==========================================================================
+
+கிளையன்ட் தரப்புல கோடு எதுவும் இல்ல. Signal engine, auth_proxy, billa_autotrader.py,
+Chrome profiles எல்லாமே உங்க PC-ல மட்டும் இருக்கணும். கிளையன்ட் ஃபைல்களை கொடுக்க வேண்டாம்.
+(Source code, Samco keys, owner password வெளியே போகக்கூடாது.)
+
+A. புதிய கிளையன்ட் சேர்ப்பு (ஒரு தடவை)
+ 1. auth_proxy owner panel (http://127.0.0.1:8011/__owner) -> புதிய ID + தனி password உருவாக்கு.
+    ஒவ்வொரு கிளையன்ட்டுக்கும் வேற password. இயல்பான / பழைய passwords வேண்டாம்.
+    OWNER_PASSWORD-ஐ மாத்தியிருக்கணும்.
+ 2. கிளையன்ட் ஒப்புதல் கிடைத்ததா உறுதி பண்ணு (எழுத்துப்பூர்வம்; ஆபத்து தெரிவிப்பு படித்தாரா).
+ 3. அவரின் Billa Money login-ஐ உன் PC-ல சேமி (அவர் screen-share-ல தானே password / OTP போடுவார்):
+        login_client.bat <ID>        (இது: python billa_autotrader.py --login <ID>)
+ 4. அவர் account-ல selftest (dry-run, எதுவும் submit ஆகாது):
+        python billa_autotrader.py --selftest --user <ID> --index NIFTY --strike <ATM> --type CE --expiry <YYYY-MM-DD> --lot <lot size> --price <premium>
+    positions படிக்குதா, search கிடைக்குதா, ticket (NRML / LMT / qty / price) சரியா என்று பாரு.
+    ஒவ்வொரு கிளையன்ட்டுக்கும் தனியா செய். அவர் account-ன் screen அமைப்பு வேற இருக்கலாம்.
+ 5. Owner panel -> அந்த ID-க்கு "Allow" tick -> Save.
+ 6. முதல் சில நாட்கள் TEST MODE (dry-run). Signal வந்து "DRY RUN BUY ... NOT submitted" சரியா வருதா பாரு.
+ 7. பிறகு தான் LIVE: 1 lot, NIFTY மட்டும், ஒரு நாள் நீயே screen-ல பாரு.
+
+B. தினசரி (market நாள்)
+ 1. 8:45  Proxy + tunnel + dashboard start. LIVE-க்கு --autotrade --live-orders இருக்கணும்
+          (proxy வழியா என்றால் auth_proxy.py -> DASHBOARD_ARGS).
+ 2. 9:00  ஒவ்வொரு கிளையன்ட்டிடம் login_client.bat <ID> வழியா Billa Money login (அவரே OTP போடணும்).
+          Owner panel-ல "logged in" என்று தெரியணும். "NOT LOGGED IN" இருந்தா அவருக்கு order போகாது.
+ 3. 9:15  Market. முதல் signal-ஐ கவனி.
+ 4. நாள் முழுக்க  Console + billa_orders.csv + Telegram alert (BILLA_TG_TOKEN, BILLA_TG_CHAT செட் பண்ணு).
+ 5. 15:15 ஒவ்வொரு கிளையன்ட்டின் Positions பாரு. எதுவும் திறந்திருக்கக் கூடாது.
+ 6. மாலை  billa_orders.csv பாரு (ERROR / NOT FILLED / CHECK வரிகள்).
+
+C. அவசர நிறுத்தம்
+ * stop_autotrade.bat   -> புது BUY எதுவும் போகாது. (EXIT SELL தொடர்ந்து நடக்கும்.)
+ * resume_autotrade.bat -> மீண்டும் தொடங்கு.
+ * "EXIT MANUALLY" alert வந்தா உடனே அந்த கிளையன்ட்டின் Billa Money-ல கையால் வெளியேறு.
+
+D. எச்சரிக்கைகள்
+ * Session காலாவதி: நாளின் இடையில் Billa Money session முடிந்தா BUY skip ஆகும்; EXIT இருந்தா
+   10 நிமிடம் வரை login-க்கு காத்திருக்கும். Session எவ்வளவு நேரம் நிற்கும் என்று முதல் வாரம் பதிவு பண்ணு.
+   Telegram alert இல்லாம live ஆகாதே.
+ * ஒரே PC, ஒரே இணைய இணைப்பு: PC sleep / net போனா எல்லா கிளையன்ட்டுக்கும் exit போகாது.
+   Sleep OFF வை. முடிந்தால் UPS / backup இணைப்பு.
+ * சட்டம்: மற்றவர்களின் account-ல signal அடிப்படையில் தானா order போடுவது SEBI / exchange
+   விதிகளுக்கு உட்பட்டது (advisory / algo / PMS). Live கிளையன்ட்களை சேர்க்கும் முன்
+   SEBI-பதிவு பெற்ற ஆலோசகர் / வழக்கறிஞரிடம் உறுதி செய்.

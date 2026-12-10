@@ -1,0 +1,20 @@
+Dashboard: http://127.0.0.1:8010   (tabs: NIFTY, BANKNIFTY, SENSEX)
+ * Serving Flask app 'nifty_dashboard'
+ * Debug mode: off
+[09:15:20] [NIFTY] Samco login OK  | account DM35075 | token valid till 08:00 IST next day
+[09:15:21] [NIFTY] Futures available: NIFTY26DECFUT (exp 2026-12-29), NIFTY27JANFUT (exp 2027-01-25), NIFTY27FEBFUT (exp 2027-02-23)  ->  USING NIFTY26DECFUT
+[09:15:21] [NIFTY] Futures found: NIFTY26DECFUT
+[09:15:21] [NIFTY] Timeframe set to 5-min
+[09:15:26] [BANKNIFTY] Futures available: BANKNIFTY26DECFUT (exp 2026-12-29), BANKNIFTY27JANFUT (exp 2027-01-25), BANKNIFTY27FEBFUT (exp 2027-02-23)  ->  USING BANKNIFTY26DECFUT
+[09:15:26] [BANKNIFTY] Futures found: BANKNIFTY26DECFUT
+[09:15:26] [BANKNIFTY] Timeframe set to 5-min
+[09:15:32] [SENSEX] Futures available: SENSEX26DECFUT (exp 2026-12-31), SENSEX27JANFUT (exp 2027-01-28), SENSEX27FEBFUT (exp 2027-02-25)  ->  USING SENSEX26DECFUT
+[09:15:32] [SENSEX] Futures found: SENSEX26DECFUT
+[09:15:32] [SENSEX] Timeframe set to 5-min
+[09:15:52] [equity] BAGMANE: /history/candleData: No Symbol found for the provided symbol name and exchange.
+[09:16:05] [equity] BIRET: /history/candleData: No Symbol found for the provided symbol name and exchange.
+[09:16:27] [equity] DUMMYHEG: /history/candleData: No Symbol found for the provided symbol name and exchange.
+[09:16:29] [equity] EMBASSY: /history/candleData: No Symbol found for the provided symbol name and exchange.
+[09:20:11] [BANKNIFTY] TL BUY setup: resistance broken at 09:15 - waiting for price above the breakout candle high 64744.6
+[09:20:11] [BANKNIFTY] TL BUY breakout ignored - breakout candle volume only 0.9x avg (needs 1.0x)
+[09:30:13] [SENSEX] HAMMER BUY pattern ignored - Futures OI / PCR do not agree

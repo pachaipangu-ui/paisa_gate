@@ -1,0 +1,435 @@
+{
+ "rows": 18,
+ "target": {
+  "text": "NIFTY08DEC26C26000 NFO 0 65 0.00 5.00 67.45 172.39 OPEN 03:09:04 PM",
+  "html": "<smart-grid-row role=\"row\" aria-rowindex=\"1\" data-id=\"0\" style=\"height: 30px; line-height: 30px;\" class=\"\"><div class=\"near smart-grid-cell-container\" style=\"width: 165px; height: 30px;\"><smart-grid-cell role=\"gridcell\" data-field=\"tsym\" class=\"smart-grid-column-border-collapse smart-grid-vertical-border-collapse\" style=\"width: 165px; left: 0px;\" freeze=\"\"><div data-field=\"tsym\" class=\"align-left smart-label\"><span class=\"rowhvr\" title=\"Click to view OverallDepth\"> NIFTY08DEC26C26000   </span>\n                      <span class=\"f8\">NFO</span>\n                </div></smart-grid-cell></div><div class=\"center smart-grid-cell-container\" style=\"left: -227px; width: 1065px; height: 30px;\"><smart-grid-cell role=\"gridcell\" data-field=\"fillshares\" class=\"smart-grid-vertical-border-collapse\" style=\"width: 80px; left: 315px;\"><div data-field=\"fillshares\" class=\"align-right smart-label\"><span>0 </span></div></smart-grid-cell><smart-grid-cell role=\"gridcell\" data-field=\"qty\" class=\"smart-grid-vertical-border-collapse\" style=\"width: 80px; left: 395px;\"><div data-field=\"qty\" class=\"align-right smart-label\"><span>65</span></div></smart-grid-cell><smart-grid-cell role=\"gridcell\" data-field=\"avgprc\"",
+  "box": [
+   411,
+   326,
+   838,
+   30
+  ]
+ },
+ "near": [
+  {
+   "tag": "SPAN",
+   "cls": "rowhvr",
+   "id": "",
+   "title": "Click to view OverallDepth",
+   "cursor": "pointer",
+   "insideRow": false,
+   "box": [
+    33,
+    346,
+    75,
+    15
+   ],
+   "html": "<span data-v-b224c9e8=\"\" class=\"rowhvr\" title=\"Click to view OverallDepth\" style=\"font-weight: var(--main-font-weight); color: var(--color-text);\">Nifty Next 50"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "iconclass datatooltip titleBottom30Click tooltip-hidden",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": false,
+   "box": [
+    110,
+    345,
+    18,
+    23
+   ],
+   "html": "<span data-v-b224c9e8=\"\" class=\"iconclass datatooltip titleBottom30Click tooltip-hidden\" data-title=\"Index\"><span data-v-b224c9e8=\"\" aria-hidden=\"true\" class=\"m"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "material-design-icon alpha-i-circle-outline-icon",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": false,
+   "box": [
+    110,
+    345,
+    18,
+    23
+   ],
+   "html": "<span data-v-b224c9e8=\"\" aria-hidden=\"true\" class=\"material-design-icon alpha-i-circle-outline-icon\" role=\"img\"><svg fill=\"var(--color-text)\" class=\"material-de"
+  },
+  {
+   "tag": "svg",
+   "cls": "material-design-icon__svg",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": false,
+   "box": [
+    110,
+    345,
+    18,
+    18
+   ],
+   "html": "<svg fill=\"var(--color-text)\" class=\"material-design-icon__svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\"><path d=\"M14,7V9H13V15H14V17H10V15H11V9H10V7H14M12,2A"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "f8",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    559,
+    337,
+    17,
+    10
+   ],
+   "html": "<span class=\"f8\">NFO</span>"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    564,
+    333,
+    8,
+    15
+   ],
+   "html": "<span>0 </span>"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    637,
+    333,
+    15,
+    15
+   ],
+   "html": "<span>65</span>"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    726,
+    333,
+    26,
+    15
+   ],
+   "html": "<span>0.00</span>"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    827,
+    333,
+    25,
+    15
+   ],
+   "html": "<span>5.00</span>"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "mainfont",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    921,
+    333,
+    31,
+    15
+   ],
+   "html": "<span class=\"mainfont\">67.45</span>"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    1015,
+    333,
+    37,
+    15
+   ],
+   "html": "<span>172.39</span>"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "mainfont",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    921,
+    333,
+    31,
+    15
+   ],
+   "html": "<span class=\"mainfont\">67.45</span>"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    1015,
+    333,
+    37,
+    15
+   ],
+   "html": "<span>172.39</span>"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "mainfont centeralignFreeze",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    1066,
+    326,
+    76,
+    30
+   ],
+   "html": "<span class=\"mainfont centeralignFreeze\">OPEN</span>"
+  },
+  {
+   "tag": "DIV",
+   "cls": "iconclasSpl datatooltip titleBottom40Click tooltip-hidden",
+   "id": "modifyButton",
+   "title": "Modify Order",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    957,
+    327,
+    28,
+    28
+   ],
+   "html": "<div data-v-4928e626=\"\" class=\"iconclasSpl datatooltip titleBottom40Click tooltip-hidden\" id=\"modifyButton\" data-title=\"Modify Order\" role=\"button\" tabindex=\"0\""
+  },
+  {
+   "tag": "SPAN",
+   "cls": "centerAlign material-design-icon pencil-icon centerAlign",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    962,
+    332,
+    18,
+    18
+   ],
+   "html": "<span data-v-4928e626=\"\" class=\"centerAlign material-design-icon pencil-icon centerAlign\" aria-hidden=\"true\" role=\"img\"><svg fill=\"white\" class=\"material-design"
+  },
+  {
+   "tag": "svg",
+   "cls": "material-design-icon__svg",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    962,
+    332,
+    18,
+    18
+   ],
+   "html": "<svg fill=\"white\" class=\"material-design-icon__svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\"><path d=\"M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2."
+  },
+  {
+   "tag": "DIV",
+   "cls": "centerAlign datatooltip titleBottom40Click tooltip-hidden",
+   "id": "cancelButton",
+   "title": "Cancel Order",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    1005,
+    326,
+    30,
+    30
+   ],
+   "html": "<div data-v-4928e626=\"\" class=\"centerAlign datatooltip titleBottom40Click tooltip-hidden\" id=\"cancelButton\" data-title=\"Cancel Order\" role=\"button\" tabindex=\"0\""
+  },
+  {
+   "tag": "SPAN",
+   "cls": "centerAlign material-design-icon cancel-icon centerAlign",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    1005,
+    326,
+    30,
+    30
+   ],
+   "html": "<span data-v-4928e626=\"\" class=\"centerAlign material-design-icon cancel-icon centerAlign\" aria-hidden=\"true\" role=\"img\"><svg fill=\"currentColor\" class=\"material"
+  },
+  {
+   "tag": "svg",
+   "cls": "material-design-icon__svg",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    1005,
+    326,
+    30,
+    30
+   ],
+   "html": "<svg fill=\"currentColor\" class=\"material-design-icon__svg\" width=\"30\" height=\"30\" viewBox=\"0 0 24 24\"><path d=\"M12 2C17.5 2 22 6.5 22 12S17.5 22 12 22 2 17.5 2 "
+  },
+  {
+   "tag": "DIV",
+   "cls": "iconclasSpl datatooltip titleBottom40Click tooltip-hidden",
+   "id": "depthButton",
+   "title": "Market Depth",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    1055,
+    327,
+    28,
+    28
+   ],
+   "html": "<div data-v-4928e626=\"\" class=\"iconclasSpl datatooltip titleBottom40Click tooltip-hidden\" id=\"depthButton\" data-title=\"Market Depth\" role=\"button\" tabindex=\"0\" "
+  },
+  {
+   "tag": "svg",
+   "cls": "",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    1061,
+    333,
+    16,
+    16
+   ],
+   "html": "<svg data-v-4928e626=\"\" aria-hidden=\"true\" fill=\"var(--color-background-opp)\" width=\"14px\" height=\"14px\" viewBox=\"0 0 32 32\" version=\"1.1\" xmlns=\"http://www.w3."
+  },
+  {
+   "tag": "DIV",
+   "cls": "iconclasSpl datatooltip titleBottom40Click tooltip-hidden",
+   "id": "chartButton",
+   "title": "Chart",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    1103,
+    327,
+    28,
+    28
+   ],
+   "html": "<div data-v-4928e626=\"\" class=\"iconclasSpl datatooltip titleBottom40Click tooltip-hidden\" id=\"chartButton\" data-title=\"Chart\" role=\"button\" tabindex=\"0\" aria-la"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "centerAlign material-design-icon chart-line-icon centerAlign",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    1107,
+    331,
+    20,
+    20
+   ],
+   "html": "<span data-v-4928e626=\"\" class=\"centerAlign material-design-icon chart-line-icon centerAlign\" aria-hidden=\"true\" role=\"img\"><svg fill=\"var(--color-background-op"
+  },
+  {
+   "tag": "svg",
+   "cls": "material-design-icon__svg",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    1107,
+    331,
+    20,
+    20
+   ],
+   "html": "<svg fill=\"var(--color-background-opp)\" class=\"material-design-icon__svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\"><path d=\"M16,11.78L20.24,4.45L21.97,5.45L16"
+  },
+  {
+   "tag": "DIV",
+   "cls": "iconclasSpl datatooltip titleBottom40Click tooltip-hidden",
+   "id": "ordrinfoButton",
+   "title": "View",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    1151,
+    327,
+    28,
+    28
+   ],
+   "html": "<div data-v-4928e626=\"\" class=\"iconclasSpl datatooltip titleBottom40Click tooltip-hidden\" id=\"ordrinfoButton\" data-title=\"View\" role=\"button\" tabindex=\"0\" aria-"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "centerAlign material-design-icon eye-outline-icon centerAlig",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    1156,
+    332,
+    18,
+    18
+   ],
+   "html": "<span data-v-4928e626=\"\" class=\"centerAlign material-design-icon eye-outline-icon centerAlign\" aria-hidden=\"true\" role=\"img\"><svg fill=\"var(--color-background-o"
+  },
+  {
+   "tag": "svg",
+   "cls": "material-design-icon__svg",
+   "id": "",
+   "title": "",
+   "cursor": "pointer",
+   "insideRow": true,
+   "box": [
+    1156,
+    332,
+    18,
+    18
+   ],
+   "html": "<svg fill=\"var(--color-background-opp)\" class=\"material-design-icon__svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\"><path d=\"M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12"
+  }
+ ]
+}

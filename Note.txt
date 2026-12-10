@@ -1,0 +1,24 @@
+API create : https://docs-tradeapi.samco.in/dashboard/user-manual.html
+
+Api Key : 494e29d20e5d9c070845e92cb2f793cf6dd5e553177cfec4724c75c2731a827a
+
+Api Secret : 05b28bd39474e9e7c8b47f5b02da1be74e8b22f6191ef88c119b732052d52f77005c3f7a0adeffbf854aa61332a51bddf54a050b498e59deb1fe1228c855ba2e511e512d06fe71a8a6154183c6918384
+
+Step1 
+
+py -3.14 nifty_dashboard.py --port 8010
+
+Step 2
+
+cloudflared-windows-amd64.exe tunnel --url http://localhost:8010
+
+After a few seconds, look for a link ending in .trycloudflare.com in the output. Share that link.
+
+https://immunology-interstate-gui-smooth.trycloudflare.com
+
+Step 3
+
+
+Use Login screen 
+
+python auth_proxy.py

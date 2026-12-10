@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# Secrets & credentials
+samco_keys.json
+telegram.json
+
+# Local browser profiles, screenshots & state
+billa_profile/
+billa_shots/
+
+# Caches & large binaries/archives
+bt_cache/
+*.pkl
+Python/
+cloudflared/
+*.exe
+*.zip
+
+# Backup files & folders
+*.bak
+09122026/
+Last Risk/
+Old file_1/
+Ready/
