@@ -64,6 +64,7 @@ th{color:#94a3b8;font-weight:600;position:sticky;top:0;background:#131922;z-inde
     <div class="row">
       <input id="admPwd" type="password" placeholder="Admin Password">
       <button class="g" onclick="unlock()">Unlock</button>
+      <button id="admLogout" class="r" style="display:none" onclick="lockAdmin()">Logout</button>
     </div>
   </div>
 
@@ -178,19 +179,28 @@ th{color:#94a3b8;font-weight:600;position:sticky;top:0;background:#131922;z-inde
   </div>
 </div>
 <script>
-let PWD='', DATA={users:{},history:[],telegram:{subscribers:[]}}, _POLL=null, TG_IMG='';
+let PWD=localStorage.getItem('pg_admin_pwd')||'', DATA={users:{},history:[],telegram:{subscribers:[]}}, _POLL=null, TG_IMG='';
 function hdr(){return {'Content-Type':'application/json','X-Admin-Password':PWD};}
+function lockAdmin(){
+  localStorage.removeItem('pg_admin_pwd');PWD='';if(_POLL){clearInterval(_POLL);_POLL=null;}
+  document.getElementById('panel').style.display='none';
+  document.getElementById('admLogout').style.display='none';
+  document.getElementById('authState').innerHTML='Locked';
+}
 async function unlock(silent=false){
-  if(!silent) PWD=document.getElementById('admPwd').value;
+  if(!silent && document.getElementById('admPwd').value) PWD=document.getElementById('admPwd').value;
   if(!PWD) return;
   const r=await fetch('/api/admin/overview',{headers:hdr()});
-  if(!r.ok){if(!silent)document.getElementById('authState').textContent='Invalid password';return;}
+  if(!r.ok){localStorage.removeItem('pg_admin_pwd');if(!silent)document.getElementById('authState').textContent='Invalid password';return;}
+  localStorage.setItem('pg_admin_pwd',PWD);
   DATA=await r.json();
   document.getElementById('authState').innerHTML='<span class="on">Unlocked (Live Auto-Refresh)</span>';
+  document.getElementById('admLogout').style.display='inline-block';
   document.getElementById('panel').style.display='flex';
   renderAll();
   if(!_POLL) _POLL=setInterval(()=>unlock(true), 5000);
 }
+if(PWD) unlock(true);
 async function saveKeys(){
   const m=document.getElementById('keyMsg');m.textContent='Saving...';
   const r=await fetch('/api/admin/keys',{method:'POST',headers:hdr(),body:JSON.stringify({api_key:document.getElementById('apiKey').value,api_secret:document.getElementById('apiSec').value})});
