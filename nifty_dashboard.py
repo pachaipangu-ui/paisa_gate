@@ -36,6 +36,7 @@ from flask import Flask, jsonify, request, Response
 import nifty_signal_bot_samco as bot
 import equity_tab                 # NEW: Equity breakout scanner tab (equity_tab.py in the SAME folder)
 import backtest_tab               # NEW: Back Test replay button on the chart window (backtest_tab.py in the SAME folder)
+import admin_panel                # Full Admin Panel (/admin)
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--tf", type=int, default=5, choices=[5, 15])
@@ -1796,36 +1797,8 @@ async function tick(){
 }
 /*CX_JS*/
 function openAdmin(){
-  let m=document.getElementById('adminModal');
-  if(!m){
-    m=document.createElement('div');m.id='adminModal';
-    m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:9999';
-    m.innerHTML=`<div style="background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:18px;width:min(420px,92vw);color:var(--fg)">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-        <b style="font-size:15px">⚙ Admin Panel — Samco API Keys</b>
-        <button onclick="document.getElementById('adminModal').style.display='none'" style="background:none;border:none;color:var(--mut);font-size:18px;cursor:pointer">✕</button>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:8px;font-size:13px">
-        <label>Admin Password<input id="admPwd" type="password" placeholder="Enter admin password" style="width:100%;margin-top:3px;padding:7px;border-radius:6px;border:1px solid var(--bd);background:var(--bg2);color:var(--fg)"></label>
-        <label>Samco API Key<input id="admKey" type="text" placeholder="Paste Samco API Key" style="width:100%;margin-top:3px;padding:7px;border-radius:6px;border:1px solid var(--bd);background:var(--bg2);color:var(--fg)"></label>
-        <label>Samco API Secret<input id="admSec" type="password" placeholder="Paste Samco API Secret" style="width:100%;margin-top:3px;padding:7px;border-radius:6px;border:1px solid var(--bd);background:var(--bg2);color:var(--fg)"></label>
-        <div id="admMsg" style="min-height:18px;font-size:12px;color:var(--mut)"></div>
-        <button onclick="saveAdminKeys()" style="padding:8px 12px;border-radius:6px;border:none;background:var(--g);color:#fff;font-weight:600;cursor:pointer">Save API Keys</button>
-      </div></div>`;
-    document.body.appendChild(m);
-  }
-  m.style.display='flex';
-}
-async function saveAdminKeys(){
-  const msg=document.getElementById('admMsg');
-  msg.style.color='var(--mut)';msg.textContent='Saving...';
-  try{
-    const r=await fetch('/api/admin/keys',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({password:document.getElementById('admPwd').value,api_key:document.getElementById('admKey').value,api_secret:document.getElementById('admSec').value})});
-    const d=await r.json();
-    if(d.ok){msg.style.color='var(--g)';msg.textContent='✔ '+d.message;}
-    else{msg.style.color='var(--r)';msg.textContent='✖ '+(d.error||'Failed');}
-  }catch(e){msg.style.color='var(--r)';msg.textContent='✖ Network error';}
+  const base=(window.API_BASE||'').replace(/\/$/,'');
+  window.open(base+'/admin','_blank');
 }
 setSize(zsize);setTheme(theme);tick();setInterval(tick,1000);
 </script></body></html>"""
@@ -1836,6 +1809,7 @@ if __name__ == "__main__":
             threading.Thread(target=fn, args=(X_,), daemon=True).start()
     backtest_tab.install(app, get_api, _log, sys.modules[__name__])   # NEW: Back Test routes (/api/bt/*)
     equity_tab.install(app, get_api, _log)                        # NEW: Equity scanner routes + background scan
+    admin_panel.install(app, get_api, INST, _API, _API_LK, bot)   # Full Admin Panel (/admin)
     port = int(os.environ.get("PORT", args.port))
     host = "0.0.0.0" if os.environ.get("PORT") else "127.0.0.1"
     url = f"http://{host}:{port}"
