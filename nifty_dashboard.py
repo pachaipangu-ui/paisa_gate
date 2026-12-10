@@ -1211,8 +1211,11 @@ app = Flask(__name__)
 def _add_cors_headers(resp):
     resp.headers["Access-Control-Allow-Origin"] = "*"
     resp.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
-    resp.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+    resp.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization, X-Admin-Password"
     return resp
+
+
+admin_panel.install(app, get_api, INST, _API, _API_LK, bot)
 
 
 @app.route("/")
@@ -1809,7 +1812,6 @@ if __name__ == "__main__":
             threading.Thread(target=fn, args=(X_,), daemon=True).start()
     backtest_tab.install(app, get_api, _log, sys.modules[__name__])   # NEW: Back Test routes (/api/bt/*)
     equity_tab.install(app, get_api, _log)                        # NEW: Equity scanner routes + background scan
-    admin_panel.install(app, get_api, INST, _API, _API_LK, bot)   # Full Admin Panel (/admin)
     port = int(os.environ.get("PORT", args.port))
     host = "0.0.0.0" if os.environ.get("PORT") else "127.0.0.1"
     url = f"http://{host}:{port}"
