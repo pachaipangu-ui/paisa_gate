@@ -1428,7 +1428,13 @@ def api_admin_keys():
     bot.API_SECRET = as_
     with _API_LK:
         _API[0] = None
-    return jsonify(ok=True, message="Samco API keys saved & reloaded")
+    for X_ in INST.values():
+        X_.S["err"] = ""
+    try:
+        get_api()
+    except Exception as e:
+        return jsonify(ok=False, error=f"Keys saved, but Samco login failed: {e}"), 400
+    return jsonify(ok=True, message="Samco API keys saved & connected")
 
 
 PAGE = r"""<!doctype html><html data-theme="dark"><head><meta charset="utf-8"><title>PAISAGATE</title>
