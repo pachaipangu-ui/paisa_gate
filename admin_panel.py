@@ -40,26 +40,27 @@ def _gen_pwd(n=10):
 ADMIN_HTML = r"""<!doctype html><html data-theme="dark"><head><meta charset="utf-8">
 <title>Paisa Gate Admin Panel</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://cdn.tailwindcss.com"></script>
 <style>
-:root{--bg:#0b0f14;--bg2:#131922;--bd:#232c3b;--fg:#e6edf3;--mut:#8b949e;--g:#10b981;--r:#ef4444;--b:#3b82f6;--y:#f59e0b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px}
-.wrap{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
-.card{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:16px}
-h2,h3{margin:0 0 12px;font-size:15px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-input,select,textarea{background:var(--bg);border:1px solid var(--bd);color:var(--fg);border-radius:6px;padding:7px 10px;font:inherit}
-button{border:none;border-radius:6px;padding:7px 12px;font:600 12px/1.2 inherit;cursor:pointer;color:#fff;background:#2d3748}
-button.g{background:var(--g)}button.r{background:var(--r)}button.b{background:var(--b)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.anim-up{animation:fadeUp .35s ease-out both}
+.card{background:rgba(19,25,34,.85);backdrop-filter:blur(12px);border:1px solid #232c3b;border-radius:14px;padding:18px;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:#334155;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+input,select,textarea{background:#0b0f14;border:1px solid #232c3b;color:#e6edf3;border-radius:8px;padding:7px 10px;font-size:12px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:none;border-color:#10b981;box-shadow:0 0 0 2px rgba(16,185,129,.2)}
+button{border:none;border-radius:8px;padding:7px 12px;font-weight:600;font-size:12px;cursor:pointer;color:#fff;background:#334155;transition:transform .12s,opacity .15s,background .15s}
+button:hover{opacity:.92}button:active{transform:scale(.96)}
+button.g{background:#10b981}button.r{background:#ef4444}button.b{background:#3b82f6}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}
-th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd)}
-th{color:var(--mut);font-weight:600}
-.tag{padding:2px 6px;border-radius:4px;font-size:11px;font-weight:600}
-.on{color:var(--g)}.off{color:var(--mut)}.warn{color:var(--y)}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #1e293b}
+th{color:#94a3b8;font-weight:600}tr{transition:background .15s}tbody tr:hover{background:rgba(255,255,255,.03)}
+.on{color:#10b981;font-weight:600}.off{color:#64748b}.warn{color:#f59e0b;font-weight:600}.mut{color:#94a3b8}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .msg{font-size:12px;margin-top:6px;min-height:16px}
-</style></head><body>
-<div class="wrap">
-  <div class="card row" style="justify-content:space-between">
-    <div class="row"><b style="font-size:16px">⚙ Paisa Gate Admin Panel</b><span id="authState" class="mut">Locked</span></div>
+</style></head><body class="bg-[#0b0f14] text-slate-100 min-h-screen p-4">
+<div class="max-w-7xl mx-auto flex flex-col gap-4 anim-up">
+  <div class="card row justify-between">
+    <div class="row"><span class="text-lg font-bold tracking-tight">⚙ Paisa Gate Admin Panel</span><span id="authState" class="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400">Locked</span></div>
     <div class="row">
       <input id="admPwd" type="password" placeholder="Admin Password">
       <button class="g" onclick="unlock()">Unlock</button>
@@ -277,76 +278,61 @@ function renderAll(){
 SIGNUP_HTML = r"""<!doctype html><html data-theme="dark"><head><meta charset="utf-8">
 <title>PAISAGATE — Client Sign Up</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
-:root{--bg:#0b0f14;--bg2:#131922;--bd:#232c3b;--fg:#e6edf3;--mut:#8b949e;--g:#10b981;--r:#ef4444;--b:#3b82f6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px}
-.box{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:24px;width:min(420px,100%);display:flex;flex-direction:column;gap:12px}
-h2{margin:0 0 4px;font-size:18px}label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
-input,select{background:var(--bg);border:1px solid var(--bd);color:var(--fg);border-radius:6px;padding:9px 10px;font:14px inherit}
-button{border:none;border-radius:6px;padding:10px;font:600 14px inherit;cursor:pointer;color:#fff;background:var(--g);margin-top:4px}
-.msg{font-size:13px;min-height:18px}.row{display:flex;justify-content:space-between;align-items:center;font-size:13px}
-a{color:var(--b);text-decoration:none}
-</style></head><body>
-<div class="box">
-  <h2>Client Sign Up</h2>
-  <label>Name<input id="sName" placeholder="Enter your full name" required></label>
-  <label>Location<input id="sLoc" placeholder="City / Location" required></label>
-  <label>Mobile Number (User ID)<input id="sMob" type="tel" placeholder="10-digit mobile number" required></label>
-  <label>Market Experience<select id="sExp"><option value="Beginner (0-1 yr)">Beginner (0-1 yr)</option><option value="Intermediate (1-3 yrs)">Intermediate (1-3 yrs)</option><option value="Experienced (3+ yrs)">Experienced (3+ yrs)</option></select></label>
-  <label>New Password<input id="sPwd" type="password" placeholder="Create password" required></label>
-  <label>Confirm Password<input id="sCpwd" type="password" placeholder="Confirm password" required></label>
-  <div id="sMsg" class="msg"></div>
-  <button onclick="doSignup()">Submit</button>
-  <div class="row"><span style="color:var(--mut)">Already have an account?</span><a href="/login">Client Login →</a></div>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}.anim-up{animation:fadeUp .35s ease-out both}</style>
+</head><body class="bg-[#0b0f14] text-slate-100 min-h-screen flex items-center justify-center p-4">
+<div class="w-full max-w-md bg-[#131922]/90 backdrop-blur-md border border-slate-800 rounded-2xl p-6 shadow-2xl flex flex-col gap-3 anim-up">
+  <h2 class="text-xl font-bold text-white">Client Sign Up</h2>
+  <label class="text-xs text-slate-400 flex flex-col gap-1">Name<input id="sName" placeholder="Enter your full name" class="bg-[#0b0f14] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500 transition"></label>
+  <label class="text-xs text-slate-400 flex flex-col gap-1">Location<input id="sLoc" placeholder="City / Location" class="bg-[#0b0f14] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500 transition"></label>
+  <label class="text-xs text-slate-400 flex flex-col gap-1">Mobile Number (User ID)<input id="sMob" type="tel" placeholder="10-digit mobile number" class="bg-[#0b0f14] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500 transition"></label>
+  <label class="text-xs text-slate-400 flex flex-col gap-1">Market Experience<select id="sExp" class="bg-[#0b0f14] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500 transition"><option value="Beginner (0-1 yr)">Beginner (0-1 yr)</option><option value="Intermediate (1-3 yrs)">Intermediate (1-3 yrs)</option><option value="Experienced (3+ yrs)">Experienced (3+ yrs)</option></select></label>
+  <label class="text-xs text-slate-400 flex flex-col gap-1">New Password<input id="sPwd" type="password" placeholder="Create password" class="bg-[#0b0f14] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500 transition"></label>
+  <label class="text-xs text-slate-400 flex flex-col gap-1">Confirm Password<input id="sCpwd" type="password" placeholder="Confirm password" class="bg-[#0b0f14] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500 transition"></label>
+  <div id="sMsg" class="text-xs min-h-[18px]"></div>
+  <button onclick="doSignup()" class="bg-emerald-500 hover:bg-emerald-600 active:scale-95 transition text-white font-semibold py-2.5 rounded-lg">Submit</button>
+  <div class="flex justify-between items-center text-xs text-slate-400 pt-1"><span>Already have an account?</span><a href="/login" class="text-blue-400 hover:underline">Client Login →</a></div>
 </div>
 <script>
 async function doSignup(){
   const m=document.getElementById('sMsg');
   const pwd=sPwd.value, cpwd=sCpwd.value;
-  if(!sName.value.trim()||!sLoc.value.trim()||!sMob.value.trim()||!pwd){m.style.color='var(--r)';m.textContent='Please fill all fields';return;}
-  if(pwd!==cpwd){m.style.color='var(--r)';m.textContent='Passwords do not match';return;}
-  m.style.color='var(--mut)';m.textContent='Submitting...';
+  if(!sName.value.trim()||!sLoc.value.trim()||!sMob.value.trim()||!pwd){m.style.color='#ef4444';m.textContent='Please fill all fields';return;}
+  if(pwd!==cpwd){m.style.color='#ef4444';m.textContent='Passwords do not match';return;}
+  m.style.color='#94a3b8';m.textContent='Submitting...';
   const r=await fetch('/api/client/signup',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({name:sName.value.trim(),location:sLoc.value.trim(),mobile:sMob.value.trim(),experience:sExp.value,password:pwd})});
   const d=await r.json();
-  if(d.ok){m.style.color='var(--g)';m.innerHTML='✔ Account created! User ID: <b>'+d.uid+'</b>. <a href="/login">Login now →</a>';}
-  else{m.style.color='var(--r)';m.textContent='✖ '+(d.error||'Failed');}
+  if(d.ok){m.style.color='#10b981';m.innerHTML='✔ Account created! User ID: <b>'+d.uid+'</b> (7 days valid). <a href="/login" class="underline text-blue-400">Login now →</a>';}
+  else{m.style.color='#ef4444';m.textContent='✖ '+(d.error||'Failed');}
 }
 </script></body></html>"""
 
 LOGIN_HTML = r"""<!doctype html><html data-theme="dark"><head><meta charset="utf-8">
 <title>PAISAGATE — Client Login</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
-:root{--bg:#0b0f14;--bg2:#131922;--bd:#232c3b;--fg:#e6edf3;--mut:#8b949e;--g:#10b981;--r:#ef4444;--b:#3b82f6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px}
-.box{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:24px;width:min(380px,100%);display:flex;flex-direction:column;gap:12px}
-h2{margin:0 0 4px;font-size:18px}label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
-input{background:var(--bg);border:1px solid var(--bd);color:var(--fg);border-radius:6px;padding:9px 10px;font:14px inherit}
-.btns{display:flex;gap:8px;margin-top:4px}
-button,a.btn{flex:1;border:none;border-radius:6px;padding:10px;font:600 14px inherit;cursor:pointer;color:#fff;text-align:center;text-decoration:none}
-button.g{background:var(--g)}a.btn.b{background:var(--b)}
-.msg{font-size:13px;min-height:18px}
-</style></head><body>
-<div class="box">
-  <h2>Client Login</h2>
-  <label>User ID (Mobile Number)<input id="lUid" placeholder="Enter User ID" required></label>
-  <label>Password<input id="lPwd" type="password" placeholder="Enter Password" required></label>
-  <div id="lMsg" class="msg"></div>
-  <div class="btns">
-    <button class="g" onclick="doLogin()">Submit</button>
-    <a class="btn b" href="/signup">Sign Up</a>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}.anim-up{animation:fadeUp .35s ease-out both}</style>
+</head><body class="bg-[#0b0f14] text-slate-100 min-h-screen flex items-center justify-center p-4">
+<div class="w-full max-w-sm bg-[#131922]/90 backdrop-blur-md border border-slate-800 rounded-2xl p-6 shadow-2xl flex flex-col gap-3 anim-up">
+  <h2 class="text-xl font-bold text-white">Client Login</h2>
+  <label class="text-xs text-slate-400 flex flex-col gap-1">User ID (Mobile Number)<input id="lUid" placeholder="Enter User ID" class="bg-[#0b0f14] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500 transition"></label>
+  <label class="text-xs text-slate-400 flex flex-col gap-1">Password<input id="lPwd" type="password" placeholder="Enter Password" class="bg-[#0b0f14] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500 transition"></label>
+  <div id="lMsg" class="text-xs min-h-[18px]"></div>
+  <div class="flex gap-2 pt-1">
+    <button onclick="doLogin()" class="flex-1 bg-emerald-500 hover:bg-emerald-600 active:scale-95 transition text-white font-semibold py-2.5 rounded-lg">Submit</button>
+    <a href="/signup" class="flex-1 bg-blue-500 hover:bg-blue-600 active:scale-95 transition text-white font-semibold py-2.5 rounded-lg text-center">Sign Up</a>
   </div>
 </div>
 <script>
 async function doLogin(){
   const m=document.getElementById('lMsg');
-  m.style.color='var(--mut)';m.textContent='Signing in...';
+  m.style.color='#94a3b8';m.textContent='Signing in...';
   const r=await fetch('/api/client/login',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({uid:lUid.value.trim(),password:lPwd.value})});
   const d=await r.json();
   if(d.ok){location.href=d.redirect||'/client';}
-  else{m.style.color='var(--r)';m.textContent='✖ '+(d.error||'Invalid credentials');}
+  else{m.style.color='#ef4444';m.textContent='✖ '+(d.error||'Invalid credentials');}
 }
 </script></body></html>"""
 
