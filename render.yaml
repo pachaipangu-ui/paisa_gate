@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: paisa-gate-backend
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python nifty_dashboard.py --no-browser
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
