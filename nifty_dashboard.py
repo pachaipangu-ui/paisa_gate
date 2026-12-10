@@ -1396,6 +1396,37 @@ def set_tf():
     return jsonify(ok=True)
 
 
+def _admin_ok(req):
+    pwd = os.environ.get("ADMIN_PASSWORD", "ChangeThisOwnerPass")
+    got = req.headers.get("X-Admin-Password") or (req.get_json(silent=True) or {}).get("password") or ""
+    return got == pwd
+
+
+@app.route("/api/admin/keys", methods=["GET", "POST"])
+def api_admin_keys():
+    if not _admin_ok(request):
+        return jsonify(ok=False, error="Invalid admin password"), 401
+    kf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "samco_keys.json")
+    if request.method == "GET":
+        cur = {}
+        try:
+            with open(kf, encoding="utf-8") as f:
+                cur = json.load(f)
+        except Exception:
+            pass
+        ak = cur.get("api_key", "")
+        as_ = cur.get("api_secret", "")
+        return jsonify(ok=True, has_keys=bool(ak and as_), api_key_hint=("..." + ak[-4:]) if len(ak) >= 4 else "")
+    d = request.get_json(silent=True) or {}
+    ak = (d.get("api_key") or "").strip()
+    as_ = (d.get("api_secret") or "").strip()
+    if not ak or not as_:
+        return jsonify(ok=False, error="Both api_key and api_secret are required"), 400
+    with open(kf, "w", encoding="utf-8") as f:
+        json.dump({"api_key": ak, "api_secret": as_}, f)
+    return jsonify(ok=True, message="Samco API keys saved")
+
+
 PAGE = r"""<!doctype html><html data-theme="dark"><head><meta charset="utf-8"><title>PAISAGATE</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0f14"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PAISAGATE"><link rel="apple-touch-icon" href="/pg-icon-192.png"><link rel="icon" type="image/png" href="/pg-icon-192.png">
 <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
@@ -1506,7 +1537,7 @@ select,button{background:var(--ctl);color:var(--tx);border:1px solid var(--ctlb)
 <div id="mparts" style="margin-top:8px"></div></div>
 </section>
 <main><div class="left">
-<div class="card"><div class="legend" style="display:flex;flex-wrap:wrap;align-items:center;gap:2px 0"><b style="color:var(--c-ema)">— 9 EMA</b><b style="color:var(--c-bb)">— Bollinger</b><b style="color:var(--c-vw)">— VWAP</b><b style="color:var(--g)">▲ BUY</b><b style="color:var(--r)">▼ SELL</b><b style="color:var(--c-rs)">┄ Resistance TL</b><b style="color:var(--c-sp)">┄ Support TL</b><b style="color:var(--tlb)">TL BUY</b><b style="color:var(--tls)">TL SELL</b><!--BT_BTN--><span class="seg" id="sizes" style="margin-left:auto"><button data-z="s" title="Small">S</button><button data-z="m" title="Medium">M</button><button data-z="l" title="Large">L</button></span><span id="ohlc" style="margin-left:14px;font:600 12px ui-monospace,Consolas,monospace"></span></div><!--BT_HTML--><div id="cmsg" style="display:none;margin:6px 0;padding:8px 10px;border-radius:8px;background:var(--wbg);color:var(--y);font-size:13px"></div><div id="chart" class="cbox"></div></div>
+<div class="card"><div class="legend" style="display:flex;flex-wrap:wrap;align-items:center;gap:2px 0"><b style="color:var(--c-ema)">— 9 EMA</b><b style="color:var(--c-bb)">— Bollinger</b><b style="color:var(--c-vw)">— VWAP</b><b style="color:var(--g)">▲ BUY</b><b style="color:var(--r)">▼ SELL</b><b style="color:var(--c-rs)">┄ Resistance TL</b><b style="color:var(--c-sp)">┄ Support TL</b><b style="color:var(--tlb)">TL BUY</b><b style="color:var(--tls)">TL SELL</b><!--BT_BTN--><button id="admBtn" onclick="openAdmin()" style="margin-left:8px;padding:3px 9px;border-radius:6px;border:1px solid var(--bd);background:var(--bg2);color:var(--fg);cursor:pointer;font-size:12px">⚙ Admin</button><span class="seg" id="sizes" style="margin-left:auto"><button data-z="s" title="Small">S</button><button data-z="m" title="Medium">M</button><button data-z="l" title="Large">L</button></span><span id="ohlc" style="margin-left:14px;font:600 12px ui-monospace,Consolas,monospace"></span></div><!--BT_HTML--><div id="cmsg" style="display:none;margin:6px 0;padding:8px 10px;border-radius:8px;background:var(--wbg);color:var(--y);font-size:13px"></div><div id="chart" class="cbox"></div></div>
 <div class="card"><div class="legend"><b id="oname">Option chart</b><b style="margin-left:12px;color:var(--mut)">━ Entry</b><b style="color:var(--r)">┄ SL</b><b style="color:var(--g)">┄ T1</b><b style="color:var(--g)">━ T2</b></div>
 <div id="omsg" style="display:none;margin:6px 0;padding:8px 10px;border-radius:8px;background:var(--wbg);color:var(--y);font-size:13px"></div><div id="ochart" class="cbox"></div></div>
 <div class="card"><h3>Signal Tracker (live)</h3><div id="trk" style="color:var(--mut)">No signal yet – waiting for a BUY / SELL signal…</div></div>
@@ -1754,6 +1785,38 @@ async function tick(){
  if(play.length&&!document.hidden)wasHidden=false;
 }
 /*CX_JS*/
+function openAdmin(){
+  let m=document.getElementById('adminModal');
+  if(!m){
+    m=document.createElement('div');m.id='adminModal';
+    m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:9999';
+    m.innerHTML=`<div style="background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:18px;width:min(420px,92vw);color:var(--fg)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <b style="font-size:15px">⚙ Admin Panel — Samco API Keys</b>
+        <button onclick="document.getElementById('adminModal').style.display='none'" style="background:none;border:none;color:var(--mut);font-size:18px;cursor:pointer">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:13px">
+        <label>Admin Password<input id="admPwd" type="password" placeholder="Enter admin password" style="width:100%;margin-top:3px;padding:7px;border-radius:6px;border:1px solid var(--bd);background:var(--bg2);color:var(--fg)"></label>
+        <label>Samco API Key<input id="admKey" type="text" placeholder="Paste Samco API Key" style="width:100%;margin-top:3px;padding:7px;border-radius:6px;border:1px solid var(--bd);background:var(--bg2);color:var(--fg)"></label>
+        <label>Samco API Secret<input id="admSec" type="password" placeholder="Paste Samco API Secret" style="width:100%;margin-top:3px;padding:7px;border-radius:6px;border:1px solid var(--bd);background:var(--bg2);color:var(--fg)"></label>
+        <div id="admMsg" style="min-height:18px;font-size:12px;color:var(--mut)"></div>
+        <button onclick="saveAdminKeys()" style="padding:8px 12px;border-radius:6px;border:none;background:var(--g);color:#fff;font-weight:600;cursor:pointer">Save API Keys</button>
+      </div></div>`;
+    document.body.appendChild(m);
+  }
+  m.style.display='flex';
+}
+async function saveAdminKeys(){
+  const msg=document.getElementById('admMsg');
+  msg.style.color='var(--mut)';msg.textContent='Saving...';
+  try{
+    const r=await fetch('/api/admin/keys',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({password:document.getElementById('admPwd').value,api_key:document.getElementById('admKey').value,api_secret:document.getElementById('admSec').value})});
+    const d=await r.json();
+    if(d.ok){msg.style.color='var(--g)';msg.textContent='✔ '+d.message;}
+    else{msg.style.color='var(--r)';msg.textContent='✖ '+(d.error||'Failed');}
+  }catch(e){msg.style.color='var(--r)';msg.textContent='✖ Network error';}
+}
 setSize(zsize);setTheme(theme);tick();setInterval(tick,1000);
 </script></body></html>"""
 
