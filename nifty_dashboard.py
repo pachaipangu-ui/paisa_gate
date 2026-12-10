@@ -1443,6 +1443,7 @@ def api_admin_keys():
 
 PAGE = r"""<!doctype html><html data-theme="dark"><head><meta charset="utf-8"><title>PAISAGATE</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0f14"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PAISAGATE"><link rel="apple-touch-icon" href="/pg-icon-192.png"><link rel="icon" type="image/png" href="/pg-icon-192.png">
+<script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
 <script>if(!window.LightweightCharts)document.write('<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"><\/script>')</script>
 <script>if(!window.LightweightCharts)document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/lightweight-charts/4.1.3/lightweight-charts.standalone.production.js"><\/script>')</script>
@@ -1530,7 +1531,15 @@ select,button{background:var(--ctl);color:var(--tx);border:1px solid var(--ctlb)
 .stat{margin-top:9px;text-align:center;font-weight:800;border-radius:99px;padding:6px 10px;color:#3b2a00;background:linear-gradient(90deg,#ffd200,#f7971e)}
 .stat.off{background:var(--chip);color:var(--mut)}
 .brand{font-weight:900;letter-spacing:.16em;background:linear-gradient(90deg,#26a69a,#5b9bf5 55%,#b784f7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-/*CX_CSS*/</style></head><body>
+/*CX_CSS*/
+@keyframes pgFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+body{overflow-x:hidden}
+.card{animation:pgFadeUp .35s ease-out both;transition:transform .18s ease,box-shadow .2s ease,border-color .2s ease}
+.card:hover{box-shadow:0 10px 28px rgba(0,0,0,.22)}
+button,.tab,.seg button,.dl{transition:transform .12s ease,opacity .15s ease,box-shadow .15s ease}
+button:active,.tab:active,.seg button:active,.dl:active{transform:scale(.95)}
+@media(max-width:768px){main{padding:8px!important;gap:10px!important}.card{padding:10px!important;border-radius:10px!important}}
+</style></head><body>
 <header><h1><span>📈</span> <span id="ttl" class="brand">PAISAGATE</span></h1><span id="fut" class="pill"></span><span class="big" id="ltp">--</span><span id="age" class="pill">--</span>
 <select id="tf"><option value="5">5 min</option><option value="15">15 min</option></select>
 <span id="sess" class="pill">--</span>
