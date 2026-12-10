@@ -1397,7 +1397,7 @@ def set_tf():
 
 
 def _admin_ok(req):
-    pwd = os.environ.get("ADMIN_PASSWORD", "ChangeThisOwnerPass")
+    pwd = os.environ.get("ADMIN_PASSWORD", "Paisa637408")
     got = req.headers.get("X-Admin-Password") or (req.get_json(silent=True) or {}).get("password") or ""
     return got == pwd
 
