@@ -97,12 +97,32 @@ th{color:var(--mut);font-weight:600}
 
     <!-- 3. Users -->
     <div class="card">
-      <div class="row" style="justify-content:space-between">
-        <h3 style="margin:0">3. Users (<span id="uCount">0</span>)</h3>
-        <input id="uSearch" placeholder="Search User ID..." oninput="renderUsers()">
+      <h3>3. Users</h3>
+      <div class="row" style="margin-bottom:8px">
+        <span style="font-size:15px">🔍</span>
+        <input id="uSearch" placeholder="Find user ID or name — type to bring to top" oninput="renderUsers()" style="flex:1;min-width:240px">
+        <button onclick="uSearch.value='';renderUsers()">Clear</button>
+      </div>
+      <div style="font-weight:700;margin-bottom:10px">👥 Total users: <span id="uCount">0</span> &bull; Connected now: <span id="uOnline">0</span></div>
+      <div class="row" style="padding:8px;border:1px dashed var(--bd);border-radius:8px;margin-bottom:10px">
+        <span>Selected: <b id="selCnt">0</b></span>
+        <button onclick="selAll(true)">Select</button>
+        <button onclick="selAll(false)">Clear</button>
+        <button class="r" onclick="bulkAct('reset')">Reset password</button>
+        <button onclick="bulkAct('logout')">Logout</button>
+        <button class="g" onclick="bulkAct('at_allow')">Auto-trade: Allow</button>
+        <button onclick="bulkAct('at_block')">Auto-trade: Block</button>
+        <button class="g" onclick="bulkAct('bt_allow')">Back Test: Allow</button>
+        <button onclick="bulkAct('bt_block')">Back Test: Block</button>
+        <input id="bulkExp" type="date">
+        <button onclick="bulkAct('expiry')">Set expiry</button>
+        <button class="r" onclick="bulkAct('delete')">Delete</button>
       </div>
       <div style="overflow-x:auto">
-        <table><thead><tr><th>User ID</th><th>Version</th><th>Expiry</th><th>Tabs</th><th>Auto-trade</th><th>Back Test</th><th>Actions</th></tr></thead>
+        <table><thead><tr>
+          <th><input type="checkbox" id="chkAll" onchange="selAll(this.checked)"></th>
+          <th>User ID / Name</th><th>Version</th><th>Status</th><th>Login time</th><th>Logout time</th><th>Expiry date</th><th>Tabs</th><th>Auto-trade</th><th>Back Test</th><th>Actions</th>
+        </tr></thead>
         <tbody id="uBody"></tbody></table>
       </div>
     </div>
@@ -186,13 +206,64 @@ async function addTgPerson(){
 async function delTg(idx){
   await fetch('/api/admin/telegram',{method:'POST',headers:hdr(),body:JSON.stringify({action:'delete',idx})});unlock();
 }
+function selAll(v){document.querySelectorAll('.uchk').forEach(c=>c.checked=v);if(chkAll)chkAll.checked=v;updSel();}
+function updSel(){selCnt.textContent=document.querySelectorAll('.uchk:checked').length;}
+function getSel(){return [...document.querySelectorAll('.uchk:checked')].map(c=>c.dataset.uid);}
+async function bulkAct(act){
+  const uids=getSel();if(!uids.length)return alert('Select at least one user');
+  if(act==='delete'&&!confirm('Delete '+uids.length+' users?'))return;
+  const r=await fetch('/api/admin/users',{method:'POST',headers:hdr(),body:JSON.stringify({action:'bulk',bulk_action:act,uids,expiry:bulkExp.value})});
+  const d=await r.json();if(d.passwords){alert('Reset passwords:\n'+d.passwords.map(x=>x.uid+': '+x.password).join('\n'));}
+  unlock();
+}
+async function saveRow(uid){
+  const p=uid.replace(/[^a-zA-Z0-9_-]/g,'_');
+  const tabs=[];['NIFTY','BANK NIFTY','SENSEX','Equity'].forEach(t=>{if(document.getElementById('tb_'+p+'_'+t.replace(' ','_')).checked)tabs.push(t);});
+  await fetch('/api/admin/users',{method:'POST',headers:hdr(),body:JSON.stringify({action:'save_row',uid,
+    version:document.getElementById('ver_'+p).value,
+    expiry:document.getElementById('exp_'+p).value,
+    tabs,
+    autotrade:document.getElementById('at_'+p).checked,
+    backtest:document.getElementById('bt_'+p).checked})});
+  unlock();
+}
+async function forceLogout(uid){
+  await fetch('/api/admin/users',{method:'POST',headers:hdr(),body:JSON.stringify({action:'logout',uid})});unlock();
+}
 function renderUsers(){
-  const q=(uSearch.value||'').toUpperCase(), entries=Object.entries(DATA.users||{}).filter(([k])=>k.includes(q));
-  uCount.textContent=Object.keys(DATA.users||{}).length;
-  uBody.innerHTML=entries.map(([u,v])=>`<tr><td><b>${u}</b></td><td>${v.version||'client'}</td><td>${v.expiry||'-'}</td><td>${(v.tabs||[]).join(', ')}</td>
-    <td><input type="checkbox" ${v.autotrade?'checked':''} onchange="toggleFlag('${u}','autotrade',this.checked)"></td>
-    <td><input type="checkbox" ${v.backtest?'checked':''} onchange="toggleFlag('${u}','backtest',this.checked)"></td>
-    <td class="row"><button class="r" onclick="resetUser('${u}')">Reset</button><button class="r" onclick="delUser('${u}')">Delete</button></td></tr>`).join('');
+  const q=(uSearch.value||'').trim().toUpperCase();
+  let entries=Object.entries(DATA.users||{});
+  if(q){
+    entries.sort(([k1,v1],[k2,v2])=>{
+      const m1=(k1.toUpperCase().includes(q)||(v1.name||'').toUpperCase().includes(q))?0:1;
+      const m2=(k2.toUpperCase().includes(q)||(v2.name||'').toUpperCase().includes(q))?0:1;
+      return m1-m2;
+    });
+  }
+  uCount.textContent=entries.length;
+  uOnline.textContent=entries.filter(([,v])=>v.status==='Online').length;
+  uBody.innerHTML=entries.map(([u,v])=>{
+    const p=u.replace(/[^a-zA-Z0-9_-]/g,'_'), tabs=v.tabs||['NIFTY','BANK NIFTY','SENSEX'], st=v.status||'Offline';
+    const sc=st==='Online'?'on':(st==='Away'?'warn':'off');
+    return `<tr>
+      <td><input type="checkbox" class="uchk" data-uid="${u}" onchange="updSel()"></td>
+      <td><b>${u}</b>${v.name?'<br><span class="mut">'+v.name+'</span>':''}</td>
+      <td><select id="ver_${p}"><option value="client" ${v.version!=='owner'?'selected':''}>Client</option><option value="owner" ${v.version==='owner'?'selected':''}>Owner</option></select></td>
+      <td class="${sc}">${st}</td>
+      <td>${v.login_time||'-'}</td>
+      <td>${v.logout_time||'-'}</td>
+      <td><input type="date" id="exp_${p}" value="${v.expiry||''}"></td>
+      <td style="white-space:nowrap">${['NIFTY','BANK NIFTY','SENSEX','Equity'].map(t=>`<label style="margin-right:6px"><input type="checkbox" id="tb_${p}_${t.replace(' ','_')}" ${tabs.includes(t)?'checked':''}> ${t}</label>`).join('')}</td>
+      <td><label><input type="checkbox" id="at_${p}" ${v.autotrade?'checked':''}> Allow</label></td>
+      <td><label><input type="checkbox" id="bt_${p}" ${v.backtest?'checked':''}> Allow</label></td>
+      <td class="row" style="flex-wrap:nowrap">
+        <button onclick="saveRow('${u}')">Save</button>
+        <button class="r" onclick="resetUser('${u}')">Reset password</button>
+        <button onclick="forceLogout('${u}')">Force logout</button>
+        <button class="r" onclick="delUser('${u}')">Delete</button>
+      </td></tr>`;
+  }).join('');
+  updSel();
 }
 function renderAll(){
   renderUsers();
@@ -303,6 +374,7 @@ def install(app, get_api, INST, _API, _API_LK, bot):
         users = auth.setdefault("users", {})
         if mob in users:
             return jsonify(ok=False, error="Mobile number already registered"), 400
+        exp_7d = (dt.date.today() + dt.timedelta(days=7)).strftime("%Y-%m-%d")
         users[mob] = {
             "password": pwd,
             "version": "client",
@@ -310,13 +382,16 @@ def install(app, get_api, INST, _API, _API_LK, bot):
             "location": loc,
             "mobile": mob,
             "experience": exp,
-            "expiry": "",
+            "expiry": exp_7d,
+            "status": "Offline",
+            "login_time": "-",
+            "logout_time": "-",
             "tabs": ["NIFTY", "BANK NIFTY", "SENSEX"],
             "autotrade": False,
             "backtest": False,
         }
         _save_json(AUTH_FILE, auth)
-        return jsonify(ok=True, uid=mob)
+        return jsonify(ok=True, uid=mob, expiry=exp_7d)
 
     @app.route("/api/client/login", methods=["POST"])
     def api_client_login():
@@ -328,10 +403,21 @@ def install(app, get_api, INST, _API, _API_LK, bot):
         u = users.get(uid) or users.get(uid.upper())
         if not u or u.get("password") != pwd:
             return jsonify(ok=False, error="Invalid User ID or Password"), 401
+        exp_str = u.get("expiry") or ""
+        if exp_str:
+            try:
+                if dt.date.today() > dt.datetime.strptime(exp_str, "%Y-%m-%d").date():
+                    return jsonify(ok=False, error="Account expired. Please contact admin."), 403
+            except ValueError:
+                pass
+        now_str = dt.datetime.now().strftime("%d/%m/%Y, %I:%M:%S %p")
+        u["status"] = "Online"
+        u["login_time"] = now_str
+        u["logout_time"] = "-"
         auth.setdefault("history", []).insert(0, {
             "uid": uid,
             "version": u.get("version", "client"),
-            "login": dt.datetime.now().strftime("%d/%m/%Y, %I:%M:%S %p"),
+            "login": now_str,
             "logout": "-",
             "status": "Online",
         })
@@ -383,6 +469,47 @@ def install(app, get_api, INST, _API, _API_LK, bot):
             users.pop(uid, None)
             _save_json(AUTH_FILE, auth)
             return jsonify(ok=True)
+        if act == "save_row" and uid in users:
+            users[uid]["version"] = d.get("version", "client")
+            users[uid]["expiry"] = d.get("expiry", "")
+            users[uid]["tabs"] = d.get("tabs", [])
+            users[uid]["autotrade"] = bool(d.get("autotrade"))
+            users[uid]["backtest"] = bool(d.get("backtest"))
+            _save_json(AUTH_FILE, auth)
+            return jsonify(ok=True)
+        if act == "logout" and uid in users:
+            users[uid]["status"] = "Logged out"
+            users[uid]["logout_time"] = dt.datetime.now().strftime("%d/%m/%Y, %I:%M:%S %p")
+            _save_json(AUTH_FILE, auth)
+            return jsonify(ok=True)
+        if act == "bulk":
+            ba = d.get("bulk_action")
+            uids = d.get("uids") or []
+            pwds = []
+            for k in uids:
+                if k not in users:
+                    continue
+                if ba == "delete":
+                    users.pop(k, None)
+                elif ba == "reset":
+                    p = _gen_pwd()
+                    users[k]["password"] = p
+                    pwds.append({"uid": k, "password": p})
+                elif ba == "logout":
+                    users[k]["status"] = "Logged out"
+                    users[k]["logout_time"] = dt.datetime.now().strftime("%d/%m/%Y, %I:%M:%S %p")
+                elif ba == "at_allow":
+                    users[k]["autotrade"] = True
+                elif ba == "at_block":
+                    users[k]["autotrade"] = False
+                elif ba == "bt_allow":
+                    users[k]["backtest"] = True
+                elif ba == "bt_block":
+                    users[k]["backtest"] = False
+                elif ba == "expiry":
+                    users[k]["expiry"] = d.get("expiry", "")
+            _save_json(AUTH_FILE, auth)
+            return jsonify(ok=True, passwords=pwds if pwds else None)
         if act == "update" and uid in users:
             users[uid][d.get("field")] = d.get("value")
             _save_json(AUTH_FILE, auth)
