@@ -53,7 +53,7 @@ button:hover{opacity:.92}button:active{transform:scale(.96)}
 button.g{background:#10b981}button.r{background:#ef4444}button.b{background:#3b82f6}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}
 th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #1e293b}
-th{color:#94a3b8;font-weight:600}tr{transition:background .15s}tbody tr:hover{background:rgba(255,255,255,.03)}
+th{color:#94a3b8;font-weight:600;position:sticky;top:0;background:#131922;z-index:2}tr{transition:background .15s}tbody tr:hover{background:rgba(255,255,255,.03)}
 .on{color:#10b981;font-weight:600}.off{color:#64748b}.warn{color:#f59e0b;font-weight:600}.mut{color:#94a3b8}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .msg{font-size:12px;margin-top:6px;min-height:16px}
@@ -119,7 +119,7 @@ th{color:#94a3b8;font-weight:600}tr{transition:background .15s}tbody tr:hover{ba
         <button onclick="bulkAct('expiry')">Set expiry</button>
         <button class="r" onclick="bulkAct('delete')">Delete</button>
       </div>
-      <div style="overflow-x:auto">
+      <div style="overflow:auto;max-height:420px;border:1px solid #1e293b;border-radius:8px">
         <table><thead><tr>
           <th><input type="checkbox" id="chkAll" onchange="selAll(this.checked)"></th>
           <th>User ID / Name</th><th>Version</th><th>Status</th><th>Login time</th><th>Logout time</th><th>Expiry date</th><th>Tabs</th><th>Auto-trade</th><th>Back Test</th><th>Actions</th>
@@ -147,7 +147,7 @@ th{color:#94a3b8;font-weight:600}tr{transition:background .15s}tbody tr:hover{ba
         <input id="tgSearch" placeholder="Find by name or mobile — type to bring to top" oninput="renderTg()" style="flex:1;min-width:220px">
         <button onclick="tgSearch.value='';renderTg()">Clear</button>
       </div>
-      <div style="overflow-x:auto">
+      <div style="overflow:auto;max-height:420px;border:1px solid #1e293b;border-radius:8px">
         <table><thead><tr><th><input type="checkbox" id="tgChkAll" onchange="tgSelAll(this.checked)"> All</th><th>Name</th><th>Mobile</th><th>Status</th><th>Actions</th></tr></thead>
         <tbody id="tgBody"></tbody></table>
       </div>
