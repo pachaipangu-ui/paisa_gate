@@ -1747,7 +1747,7 @@ async function tick(){
  if(age==null){$('age').textContent='no price yet';$('age').className='pill'}
  else if(live&&age>s.stale){$('age').textContent='⚠ STALE '+age.toFixed(0)+'s';$('age').className='pill closed'}
  else if(live){$('age').textContent='● LIVE '+age.toFixed(0)+'s';$('age').className='pill open'}
- else{$('age').textContent='last price';$('age').className='pill'}
+ else{$('age').textContent='last price ('+age.toFixed(0)+'s)';$('age').className='pill'}
  $('upd').textContent=s.updated?'candles '+s.updated:'';if(document.activeElement!==$('tf'))$('tf').value=s.tf;
  $('err').style.display=s.error?'block':'none';$('err').textContent=s.error||'';
  {const cm=$('cmsg');if(!window.LightweightCharts){cm.style.display='block';cm.textContent='⚠ Chart library could not be loaded (internet / CDN blocked). Prices, signals and journal keep working – check your internet or firewall and refresh.'}
