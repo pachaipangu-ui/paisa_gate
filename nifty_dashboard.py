@@ -29,6 +29,10 @@ TREND  : TRENDLINE STRATEGY (separate from the multi-indicator signal)
 """
 import argparse, calendar, csv, datetime as dt, io, json, os, sys, threading, time, webbrowser
 
+os.environ["TZ"] = "Asia/Kolkata"
+if hasattr(time, "tzset"):
+    time.tzset()
+
 import numpy as np
 import pandas as pd
 from flask import Flask, jsonify, request, Response
